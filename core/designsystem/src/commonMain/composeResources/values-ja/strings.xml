@@ -1,0 +1,101 @@
+<resources>
+    <!-- General -->
+    <string name="app_name">Follow Tv / Movie</string>
+    <string name="app_short_name">FT</string>
+    <string name="warning">警告</string>
+    <string name="ok">OK</string>
+    <string name="try_again">再試行</string>
+    <string name="poster_content_description">%1$sのポスター</string>
+
+    <!-- Navigation & Bottom Bar -->
+    <string name="discover">見つける</string>
+    <string name="tv_shows">TV番組</string>
+    <string name="movies">映画</string>
+    <string name="persons">俳優</string>
+    <string name="upcoming">公開予定</string>
+    <string name="soon">もうすぐ</string>
+    <string name="days">日</string>
+    <string name="day">日</string>
+    <string name="today">今日</string>
+    <string name="no_soon_movies">公開予定の映画はありません</string>
+    <string name="no_soon_tv_shows">放送予定のTV番組はありません</string>
+    <string name="settings">設定</string>
+    <string name="search">検索</string>
+    <string name="back">戻る</string>
+
+    <!-- Watchlist & Watched Tabs / Actions -->
+    <string name="watch_later">あとで見る</string>
+    <string name="to_watch">見たい</string>
+    <string name="watched">視聴済み</string>
+    <string name="favorite">お気に入り</string>
+    <string name="favorite_person">お気に入りの俳優</string>
+    <string name="add_to_list">リストに追加</string>
+    <string name="remove_from_list">リストから削除</string>
+    <string name="select_status">状態を選択</string>
+    <string name="added_to_watch_later">「あとで見る」に追加しました</string>
+    <string name="added_to_watched">「視聴済み」に追加しました</string>
+    <string name="added_to_favorites">お気に入りに追加しました</string>
+    <string name="removed_from_list">リストから削除しました</string>
+    <string name="no_saved_items">リストにアイテムがありません</string>
+    <string name="no_saved_tv_shows">保存されたTV番組はありません</string>
+    <string name="no_saved_movies">保存された映画はありません</string>
+    <string name="no_saved_actors">お気に入りの俳優はいません</string>
+    <string name="future_release_auto_watch_later">公開日が未来のため「あとで見る」に追加されました</string>
+
+    <!-- Discover Sections -->
+    <string name="popular_movies">人気映画</string>
+    <string name="popular_tv_shows">人気TV番組</string>
+    <string name="upcoming_movies">公開予定の映画</string>
+    <string name="no_titles_available">利用可能なタイトルがありません</string>
+
+    <!-- Movie / TV Detail -->
+    <string name="release_date_prefix">公開日: </string>
+    <string name="first_air_date_prefix">初回放送日: </string>
+    <string name="runtime_prefix">上映時間: </string>
+    <string name="runtime_unit">分</string>
+    <string name="seasons_prefix">シーズン数: </string>
+    <string name="episodes_prefix">エピソード数: </string>
+    <string name="videos">動画</string>
+    <string name="cast">出演者</string>
+    <string name="images">画像</string>
+    <string name="recommendations">おすすめ</string>
+    <string name="similar_movies">関連映画</string>
+    <string name="similar_tv_shows">関連TV番組</string>
+    <string name="read_more">続きを読む</string>
+    <string name="read_less">閉じる</string>
+    <string name="biography">経歴</string>
+    <string name="known_movies">出演映画</string>
+    <string name="known_tv_shows">出演TV番組</string>
+
+    <!-- Video & Image -->
+    <string name="video_player">動画プレーヤー</string>
+    <string name="youtube_trailer">YouTube 予告編</string>
+    <string name="tap_to_play_youtube">タップしてYouTubeで再生</string>
+    <string name="zoomable_image">拡大可能な画像</string>
+    <string name="reset_zoom">ズームをリセット</string>
+
+    <!-- Theme / Settings -->
+    <string name="theme">テーマ</string>
+    <string name="change_theme">テーマの変更</string>
+    <string name="light_theme">ライトテーマ</string>
+    <string name="dark_theme">ダークテーマ</string>
+    <string name="system_default">システム設定に従う</string>
+    <string name="language">言語</string>
+    <string name="english">English</string>
+    <string name="turkish">Türkçe</string>
+    <string name="spanish">Español</string>
+    <string name="german">Deutsch</string>
+    <string name="french">Français</string>
+    <string name="japanese">日本語</string>
+    <string name="system">システム</string>
+    <string name="light">ライト</string>
+    <string name="dark">ダーク</string>
+
+    <!-- Search -->
+    <string name="search_placeholder">映画、TV番組、俳優を検索...</string>
+    <string name="search_hint">お気に入りの映画、TV番組、俳優を見つけましょう</string>
+    <string name="no_results_found">検索結果が見つかりません</string>
+    <string name="movie_single">映画</string>
+    <string name="tv_show_single">TV番組</string>
+    <string name="person_single">俳優</string>
+</resources>

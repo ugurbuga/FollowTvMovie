@@ -1,0 +1,101 @@
+<resources>
+    <!-- General -->
+    <string name="app_name">Follow Tv / Movie</string>
+    <string name="app_short_name">FT</string>
+    <string name="warning">Warnung</string>
+    <string name="ok">OK</string>
+    <string name="try_again">Erneut versuchen</string>
+    <string name="poster_content_description">%1$s Plakat</string>
+
+    <!-- Navigation & Bottom Bar -->
+    <string name="discover">Entdecken</string>
+    <string name="tv_shows">Serien</string>
+    <string name="movies">Filme</string>
+    <string name="persons">Schauspieler</string>
+    <string name="upcoming">Demnächst</string>
+    <string name="soon">Bald</string>
+    <string name="days">Tage</string>
+    <string name="day">Tag</string>
+    <string name="today">Heute</string>
+    <string name="no_soon_movies">Keine bevorstehenden Filme zum Anschauen</string>
+    <string name="no_soon_tv_shows">Keine Serien mit angekündigten neuen Episoden</string>
+    <string name="settings">Einstellungen</string>
+    <string name="search">Suche</string>
+    <string name="back">Zurück</string>
+
+    <!-- Watchlist & Watched Tabs / Actions -->
+    <string name="watch_later">Später ansehen</string>
+    <string name="to_watch">Möchte sehen</string>
+    <string name="watched">Gesehen</string>
+    <string name="favorite">Favorit</string>
+    <string name="favorite_person">Lieblingsschauspieler</string>
+    <string name="add_to_list">Zur Liste hinzufügen</string>
+    <string name="remove_from_list">Aus Liste entfernen</string>
+    <string name="select_status">Status auswählen</string>
+    <string name="added_to_watch_later">Zu Später ansehen hinzugefügt</string>
+    <string name="added_to_watched">Zu Gesehen hinzugefügt</string>
+    <string name="added_to_favorites">Zu Favoriten hinzugefügt</string>
+    <string name="removed_from_list">Aus der Liste entfernt</string>
+    <string name="no_saved_items">Noch keine Einträge in dieser Liste</string>
+    <string name="no_saved_tv_shows">Noch keine Serien gespeichert</string>
+    <string name="no_saved_movies">Noch keine Filme gespeichert</string>
+    <string name="no_saved_actors">Noch keine Lieblingsschauspieler gespeichert</string>
+    <string name="future_release_auto_watch_later">Zu Später ansehen hinzugefügt, da das Veröffentlichungsdatum in der Zukunft liegt</string>
+
+    <!-- Discover Sections -->
+    <string name="popular_movies">Beliebte Filme</string>
+    <string name="popular_tv_shows">Beliebte Serien</string>
+    <string name="upcoming_movies">Kommende Filme</string>
+    <string name="no_titles_available">Keine Titel verfügbar</string>
+
+    <!-- Movie / TV Detail -->
+    <string name="release_date_prefix">Erscheinungsdatum: </string>
+    <string name="first_air_date_prefix">Erstausstrahlung: </string>
+    <string name="runtime_prefix">Laufzeit: </string>
+    <string name="runtime_unit">Min.</string>
+    <string name="seasons_prefix">Staffeln: </string>
+    <string name="episodes_prefix">Episoden: </string>
+    <string name="videos">Videos</string>
+    <string name="cast">Besetzung</string>
+    <string name="images">Bilder</string>
+    <string name="recommendations">Empfehlungen</string>
+    <string name="similar_movies">Ähnliche Filme</string>
+    <string name="similar_tv_shows">Ähnliche Serien</string>
+    <string name="read_more">Mehr anzeigen</string>
+    <string name="read_less">Weniger anzeigen</string>
+    <string name="biography">Biografie</string>
+    <string name="known_movies">Bekannte Filme</string>
+    <string name="known_tv_shows">Bekannte Serien</string>
+
+    <!-- Video & Image -->
+    <string name="video_player">Videoplayer</string>
+    <string name="youtube_trailer">YouTube Trailer</string>
+    <string name="tap_to_play_youtube">Tippen, um auf YouTube abzuspielen</string>
+    <string name="zoomable_image">Zoombares Bild</string>
+    <string name="reset_zoom">Zoom zurücksetzen</string>
+
+    <!-- Theme / Settings -->
+    <string name="theme">Design</string>
+    <string name="change_theme">Design ändern</string>
+    <string name="light_theme">Helles Design</string>
+    <string name="dark_theme">Dunkles Design</string>
+    <string name="system_default">Systemstandard</string>
+    <string name="language">Sprache</string>
+    <string name="english">English</string>
+    <string name="turkish">Türkçe</string>
+    <string name="spanish">Español</string>
+    <string name="german">Deutsch</string>
+    <string name="french">Français</string>
+    <string name="japanese">日本語</string>
+    <string name="system">System</string>
+    <string name="light">Hell</string>
+    <string name="dark">Dunkel</string>
+
+    <!-- Search -->
+    <string name="search_placeholder">Filme, Serien, Schauspieler suchen...</string>
+    <string name="search_hint">Finde deine Lieblingsfilme, Serien und Schauspieler</string>
+    <string name="no_results_found">Keine Ergebnisse gefunden</string>
+    <string name="movie_single">Film</string>
+    <string name="tv_show_single">Serie</string>
+    <string name="person_single">Schauspieler</string>
+</resources>

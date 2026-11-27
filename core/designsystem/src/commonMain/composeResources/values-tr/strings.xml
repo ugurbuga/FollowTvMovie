@@ -1,0 +1,101 @@
+<resources>
+    <!-- General -->
+    <string name="app_name">Follow Tv / Movie</string>
+    <string name="app_short_name">FT</string>
+    <string name="warning">Uyarı</string>
+    <string name="ok">Tamam</string>
+    <string name="try_again">Tekrar dene</string>
+    <string name="poster_content_description">%1$s afişi</string>
+
+    <!-- Navigation & Bottom Bar -->
+    <string name="discover">Keşfet</string>
+    <string name="tv_shows">Diziler</string>
+    <string name="movies">Filmler</string>
+    <string name="persons">Oyuncular</string>
+    <string name="upcoming">Gelecek</string>
+    <string name="soon">Yakında</string>
+    <string name="days">gün</string>
+    <string name="day">gün</string>
+    <string name="today">Bugün</string>
+    <string name="no_soon_movies">Gelecek tarihli izlenecek film bulunmuyor</string>
+    <string name="no_soon_tv_shows">Yeni bölüm tarihi belli dizi bulunmuyor</string>
+    <string name="settings">Ayarlar</string>
+    <string name="search">Ara</string>
+    <string name="back">Geri</string>
+
+    <!-- Watchlist & Watched Tabs / Actions -->
+    <string name="watch_later">İzleyeceklerim</string>
+    <string name="to_watch">İzleyeceğim</string>
+    <string name="watched">İzlediklerim</string>
+    <string name="favorite">Favori</string>
+    <string name="favorite_person">Favori Oyuncu</string>
+    <string name="add_to_list">Listeye Ekle</string>
+    <string name="remove_from_list">Listeden Çıkar</string>
+    <string name="select_status">İzleme Durumu Seçin</string>
+    <string name="added_to_watch_later">İzleyeceklerime eklendi</string>
+    <string name="added_to_watched">İzlediklerime eklendi</string>
+    <string name="added_to_favorites">Favorilere eklendi</string>
+    <string name="removed_from_list">Listeden çıkarıldı</string>
+    <string name="no_saved_items">Bu listede henüz içerik bulunmuyor</string>
+    <string name="no_saved_tv_shows">Bu listede henüz dizi bulunmuyor</string>
+    <string name="no_saved_movies">Bu listede henüz film bulunmuyor</string>
+    <string name="no_saved_actors">Kaydedilmiş oyuncu bulunmuyor</string>
+    <string name="future_release_auto_watch_later">Çıkış tarihi henüz gelmediği için İzleyeceklerime eklendi</string>
+
+    <!-- Discover Sections -->
+    <string name="popular_movies">Popüler Filmler</string>
+    <string name="popular_tv_shows">Popüler Diziler</string>
+    <string name="upcoming_movies">Gelecek Filmler</string>
+    <string name="no_titles_available">İçerik bulunamadı</string>
+
+    <!-- Movie / TV Detail -->
+    <string name="release_date_prefix">Çıkış Tarihi: </string>
+    <string name="first_air_date_prefix">İlk Yayın Tarihi: </string>
+    <string name="runtime_prefix">Süre: </string>
+    <string name="runtime_unit">dk</string>
+    <string name="seasons_prefix">Sezon: </string>
+    <string name="episodes_prefix">Bölüm: </string>
+    <string name="videos">Videolar</string>
+    <string name="cast">Oyuncular</string>
+    <string name="images">Görseller</string>
+    <string name="recommendations">Öneriler</string>
+    <string name="similar_movies">Benzer Filmler</string>
+    <string name="similar_tv_shows">Benzer Diziler</string>
+    <string name="read_more">Devamını Oku</string>
+    <string name="read_less">Daha Az Göster</string>
+    <string name="biography">Biyografi</string>
+    <string name="known_movies">Rol Aldığı Filmler</string>
+    <string name="known_tv_shows">Rol Aldığı Diziler</string>
+
+    <!-- Video & Image -->
+    <string name="video_player">Video Oynatıcı</string>
+    <string name="youtube_trailer">YouTube Fragmanı</string>
+    <string name="tap_to_play_youtube">YouTube üzerinde izlemek için dokunun</string>
+    <string name="zoomable_image">Yakınlaştırılabilir görsel</string>
+    <string name="reset_zoom">Yakınlaştırmayı sıfırla</string>
+
+    <!-- Theme / Settings -->
+    <string name="theme">Tema</string>
+    <string name="change_theme">Temayı Değiştir</string>
+    <string name="light_theme">Açık Tema</string>
+    <string name="dark_theme">Koyu Tema</string>
+    <string name="system_default">Sistem Varsayılanı</string>
+    <string name="language">Dil</string>
+    <string name="english">English</string>
+    <string name="turkish">Türkçe</string>
+    <string name="spanish">Español</string>
+    <string name="german">Deutsch</string>
+    <string name="french">Français</string>
+    <string name="japanese">日本語</string>
+    <string name="system">Sistem</string>
+    <string name="light">Açık</string>
+    <string name="dark">Koyu</string>
+
+    <!-- Search -->
+    <string name="search_placeholder">Film, dizi, oyuncu ara...</string>
+    <string name="search_hint">Favori film, dizi ve oyuncularınızı bulun</string>
+    <string name="no_results_found">Sonuç bulunamadı</string>
+    <string name="movie_single">Film</string>
+    <string name="tv_show_single">Dizi</string>
+    <string name="person_single">Oyuncu</string>
+</resources>

@@ -1,0 +1,41 @@
+package com.ugurbuga.followtvmovie.feature.settings
+
+import androidx.lifecycle.ViewModel
+import com.ugurbuga.followtvmovie.core.designsystem.theme.ThemeMode
+import com.ugurbuga.followtvmovie.core.domain.settings.LanguageMode
+import com.ugurbuga.followtvmovie.core.domain.settings.SettingsRepository
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+
+class SettingsViewModel(
+    private val settingsRepository: SettingsRepository,
+    private val onThemeChanged: (ThemeMode) -> Unit = {},
+    private val onLanguageChanged: (LanguageMode) -> Unit = {},
+) : ViewModel() {
+
+    private val _uiState = MutableStateFlow(
+        SettingsUiState(
+            selectedThemeMode = try {
+                ThemeMode.valueOf(settingsRepository.getThemeMode())
+            } catch (_: Exception) {
+                ThemeMode.SYSTEM
+            },
+            selectedLanguageMode = settingsRepository.getLanguageMode(),
+        )
+    )
+    val uiState: StateFlow<SettingsUiState> = _uiState.asStateFlow()
+
+    fun selectThemeMode(mode: ThemeMode) {
+        settingsRepository.setThemeMode(mode.name)
+        _uiState.update { it.copy(selectedThemeMode = mode) }
+        onThemeChanged(mode)
+    }
+
+    fun selectLanguageMode(mode: LanguageMode) {
+        settingsRepository.setLanguageMode(mode)
+        _uiState.update { it.copy(selectedLanguageMode = mode) }
+        onLanguageChanged(mode)
+    }
+}

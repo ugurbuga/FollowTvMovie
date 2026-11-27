@@ -1,0 +1,101 @@
+<resources>
+    <!-- General -->
+    <string name="app_name">Follow Tv / Movie</string>
+    <string name="app_short_name">FT</string>
+    <string name="warning">Warning</string>
+    <string name="ok">OK</string>
+    <string name="try_again">Try again</string>
+    <string name="poster_content_description">%1$s poster</string>
+
+    <!-- Navigation & Bottom Bar -->
+    <string name="discover">Discover</string>
+    <string name="tv_shows">TV Shows</string>
+    <string name="movies">Movies</string>
+    <string name="persons">Persons</string>
+    <string name="upcoming">Upcoming</string>
+    <string name="soon">Soon</string>
+    <string name="days">days</string>
+    <string name="day">day</string>
+    <string name="today">Today</string>
+    <string name="no_soon_movies">No upcoming movies to watch</string>
+    <string name="no_soon_tv_shows">No TV shows with announced upcoming episodes</string>
+    <string name="settings">Settings</string>
+    <string name="search">Search</string>
+    <string name="back">Back</string>
+
+    <!-- Watchlist & Watched Tabs / Actions -->
+    <string name="watch_later">Watch Later</string>
+    <string name="to_watch">Want to Watch</string>
+    <string name="watched">Watched</string>
+    <string name="favorite">Favorite</string>
+    <string name="favorite_person">Favorite Person</string>
+    <string name="add_to_list">Add to List</string>
+    <string name="remove_from_list">Remove from List</string>
+    <string name="select_status">Select Watch Status</string>
+    <string name="added_to_watch_later">Added to Watch Later</string>
+    <string name="added_to_watched">Added to Watched</string>
+    <string name="added_to_favorites">Added to Favorites</string>
+    <string name="removed_from_list">Removed from List</string>
+    <string name="no_saved_items">No items found in this list yet</string>
+    <string name="no_saved_tv_shows">No TV shows saved in this list yet</string>
+    <string name="no_saved_movies">No movies saved in this list yet</string>
+    <string name="no_saved_actors">No favorite actors saved yet</string>
+    <string name="future_release_auto_watch_later">Added to Watch Later because release date is in the future</string>
+
+    <!-- Discover Sections -->
+    <string name="popular_movies">Popular Movies</string>
+    <string name="popular_tv_shows">Popular TV Shows</string>
+    <string name="upcoming_movies">Upcoming Movies</string>
+    <string name="no_titles_available">No titles available</string>
+
+    <!-- Movie / TV Detail -->
+    <string name="release_date_prefix">Release Date: </string>
+    <string name="first_air_date_prefix">First Air Date: </string>
+    <string name="runtime_prefix">Runtime: </string>
+    <string name="runtime_unit">min</string>
+    <string name="seasons_prefix">Seasons: </string>
+    <string name="episodes_prefix">Episodes: </string>
+    <string name="videos">Videos</string>
+    <string name="cast">Cast</string>
+    <string name="images">Images</string>
+    <string name="recommendations">Recommendations</string>
+    <string name="similar_movies">Similar Movies</string>
+    <string name="similar_tv_shows">Similar TV Shows</string>
+    <string name="read_more">Read More</string>
+    <string name="read_less">Read Less</string>
+    <string name="biography">Biography</string>
+    <string name="known_movies">Known Movies</string>
+    <string name="known_tv_shows">Known TV Shows</string>
+
+    <!-- Video & Image -->
+    <string name="video_player">Video Player</string>
+    <string name="youtube_trailer">YouTube Trailer</string>
+    <string name="tap_to_play_youtube">Tap to play on YouTube</string>
+    <string name="zoomable_image">Zoomable image</string>
+    <string name="reset_zoom">Reset zoom</string>
+
+    <!-- Theme / Settings -->
+    <string name="theme">Theme</string>
+    <string name="change_theme">Change Theme</string>
+    <string name="light_theme">Light Theme</string>
+    <string name="dark_theme">Dark Theme</string>
+    <string name="system_default">System Default</string>
+    <string name="language">Language</string>
+    <string name="english">English</string>
+    <string name="turkish">Türkçe</string>
+    <string name="spanish">Español</string>
+    <string name="german">Deutsch</string>
+    <string name="french">Français</string>
+    <string name="japanese">日本語</string>
+    <string name="system">System</string>
+    <string name="light">Light</string>
+    <string name="dark">Dark</string>
+
+    <!-- Search -->
+    <string name="search_placeholder">Search movies, TV shows, persons...</string>
+    <string name="search_hint">Find your favorite movies, TV shows and actors</string>
+    <string name="no_results_found">No results found</string>
+    <string name="movie_single">Movie</string>
+    <string name="tv_show_single">TV Show</string>
+    <string name="person_single">Actor</string>
+</resources>
