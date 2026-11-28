@@ -146,9 +146,9 @@ fun UpcomingScreen(
     }
 }
 
-@Preview
+@Preview(name = "[Screen] [6] [UpcomingScreen] [Light]")
 @Composable
-private fun UpcomingScreenLightPreview() {
+fun UpcomingScreenLightPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.LIGHT) {
         UpcomingScreen(
             state = UpcomingUiState(
@@ -161,9 +161,9 @@ private fun UpcomingScreenLightPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Screen] [6] [UpcomingScreen] [Dark]")
 @Composable
-private fun UpcomingScreenDarkPreview() {
+fun UpcomingScreenDarkPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.DARK) {
         UpcomingScreen(
             state = UpcomingUiState(

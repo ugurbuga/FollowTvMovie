@@ -88,9 +88,9 @@ private data class Quadruple<A, B, C, D>(
     val fourth: D,
 )
 
-@androidx.compose.ui.tooling.preview.Preview
+@androidx.compose.ui.tooling.preview.Preview(name = "[Component] [9] [WatchStatusButton] [Light]")
 @Composable
-private fun WatchStatusButtonLightPreview() {
+fun WatchStatusButtonLightPreview() {
     com.ugurbuga.followtvmovie.core.designsystem.theme.FollowTvMovieTheme(
         themeMode = com.ugurbuga.followtvmovie.core.designsystem.theme.ThemeMode.LIGHT,
     ) {
@@ -104,9 +104,9 @@ private fun WatchStatusButtonLightPreview() {
     }
 }
 
-@androidx.compose.ui.tooling.preview.Preview
+@androidx.compose.ui.tooling.preview.Preview(name = "[Component] [9] [WatchStatusButton] [Dark]")
 @Composable
-private fun WatchStatusButtonDarkPreview() {
+fun WatchStatusButtonDarkPreview() {
     com.ugurbuga.followtvmovie.core.designsystem.theme.FollowTvMovieTheme(
         themeMode = com.ugurbuga.followtvmovie.core.designsystem.theme.ThemeMode.DARK,
     ) {

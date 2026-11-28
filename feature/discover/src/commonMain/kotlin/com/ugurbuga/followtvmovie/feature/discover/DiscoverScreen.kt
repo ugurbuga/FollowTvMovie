@@ -307,9 +307,9 @@ private fun ErrorContent(message: String, onRetry: () -> Unit) {
     }
 }
 
-@Preview
+@Preview(name = "[Screen] [1] [DiscoverScreen] [Light]")
 @Composable
-private fun DiscoverScreenLightPreview() {
+fun DiscoverScreenLightPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.LIGHT) {
         DiscoverScreen(
             state = DiscoverUiState(
@@ -322,9 +322,9 @@ private fun DiscoverScreenLightPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Screen] [2] [DiscoverScreen] [Dark]")
 @Composable
-private fun DiscoverScreenDarkPreview() {
+fun DiscoverScreenDarkPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.DARK) {
         DiscoverScreen(
             state = DiscoverUiState(

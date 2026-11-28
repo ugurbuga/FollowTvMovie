@@ -151,9 +151,9 @@ fun PersonsScreen(
     }
 }
 
-@Preview
+@Preview(name = "[Screen] [5] [PersonsScreen] [Light]")
 @Composable
-private fun PersonsScreenLightPreview() {
+fun PersonsScreenLightPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.LIGHT) {
         PersonsScreen(
             state = PersonsUiState(
@@ -165,9 +165,9 @@ private fun PersonsScreenLightPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Screen] [5] [PersonsScreen] [Dark]")
 @Composable
-private fun PersonsScreenDarkPreview() {
+fun PersonsScreenDarkPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.DARK) {
         PersonsScreen(
             state = PersonsUiState(

@@ -136,9 +136,9 @@ fun EmptyStateView(
     }
 }
 
-@Preview
+@Preview(name = "[Component] [3] [EmptyStateView] [Movies Light]")
 @Composable
-private fun EmptyStateMoviesLightPreview() {
+fun EmptyStateMoviesLightPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.LIGHT) {
         Surface {
             EmptyStateView(
@@ -150,9 +150,37 @@ private fun EmptyStateMoviesLightPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Component] [3] [EmptyStateView] [Movies Dark]")
 @Composable
-private fun EmptyStateTvDarkPreview() {
+fun EmptyStateMoviesDarkPreview() {
+    FollowTvMovieTheme(themeMode = ThemeMode.DARK) {
+        Surface {
+            EmptyStateView(
+                title = "No Movies Saved Yet",
+                description = "Explore popular and upcoming movies to add them to your watchlist.",
+                icon = Icons.Default.Movie,
+            )
+        }
+    }
+}
+
+@Preview(name = "[Component] [3] [EmptyStateView] [Tv Light]")
+@Composable
+fun EmptyStateTvLightPreview() {
+    FollowTvMovieTheme(themeMode = ThemeMode.LIGHT) {
+        Surface {
+            EmptyStateView(
+                title = "No TV Shows Saved Yet",
+                description = "Explore trending series and mark your favorites to track new episodes.",
+                icon = Icons.Default.Tv,
+            )
+        }
+    }
+}
+
+@Preview(name = "[Component] [3] [EmptyStateView] [Tv Dark]")
+@Composable
+fun EmptyStateTvDarkPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.DARK) {
         Surface {
             EmptyStateView(

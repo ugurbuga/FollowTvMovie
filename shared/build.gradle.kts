@@ -8,6 +8,7 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.buildConfig)
+    alias(libs.plugins.ksp)
 }
 
 val localProperties = Properties().apply {
@@ -63,6 +64,9 @@ kotlin {
            instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
        }
     }
+    sourceSets.named("commonMain").configure {
+        kotlin.srcDir("build/generated/ksp/metadata/commonMain/kotlin")
+    }
     sourceSets {
         androidMain.dependencies {
             implementation(libs.compose.uiToolingPreview)
@@ -100,6 +104,8 @@ kotlin {
             implementation(libs.androidx.lifecycle.runtimeCompose)
             implementation(libs.coil.compose)
             implementation(libs.coil.network.ktor3)
+            implementation(libs.inspecto.core)
+            implementation(libs.previo.runtime)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
@@ -120,4 +126,5 @@ kotlin {
 dependencies {
     androidRuntimeClasspath(libs.compose.uiTooling)
     androidRuntimeClasspath(libs.androidx.tooling)
+    add("kspCommonMainMetadata", libs.previo.processor.get().toString())
 }

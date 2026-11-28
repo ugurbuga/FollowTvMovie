@@ -53,9 +53,9 @@ fun FollowTvTabBar(
     }
 }
 
-@androidx.compose.ui.tooling.preview.Preview
+@androidx.compose.ui.tooling.preview.Preview(name = "[Component] [5] [FollowTvTabBar] [Light]")
 @Composable
-private fun FollowTvTabBarLightPreview() {
+fun FollowTvTabBarLightPreview() {
     com.ugurbuga.followtvmovie.core.designsystem.theme.FollowTvMovieTheme(
         themeMode = com.ugurbuga.followtvmovie.core.designsystem.theme.ThemeMode.LIGHT,
     ) {
@@ -67,9 +67,9 @@ private fun FollowTvTabBarLightPreview() {
     }
 }
 
-@androidx.compose.ui.tooling.preview.Preview
+@androidx.compose.ui.tooling.preview.Preview(name = "[Component] [5] [FollowTvTabBar] [Dark]")
 @Composable
-private fun FollowTvTabBarDarkPreview() {
+fun FollowTvTabBarDarkPreview() {
     com.ugurbuga.followtvmovie.core.designsystem.theme.FollowTvMovieTheme(
         themeMode = com.ugurbuga.followtvmovie.core.designsystem.theme.ThemeMode.DARK,
     ) {

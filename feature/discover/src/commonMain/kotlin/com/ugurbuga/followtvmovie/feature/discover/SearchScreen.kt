@@ -283,9 +283,9 @@ private fun SearchResultCard(
     }
 }
 
-@Preview
+@Preview(name = "[Screen] [1] [SearchScreen] [Light]")
 @Composable
-private fun SearchScreenLightPreview() {
+fun SearchScreenLightPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.LIGHT) {
         SearchScreen(
             state = SearchUiState(
@@ -322,9 +322,9 @@ private fun SearchScreenLightPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Screen] [2] [SearchScreen] [Dark]")
 @Composable
-private fun SearchScreenDarkPreview() {
+fun SearchScreenDarkPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.DARK) {
         SearchScreen(
             state = SearchUiState(

@@ -24,6 +24,21 @@ dependencyResolutionManagement {
             }
         }
         mavenCentral()
+        maven { url = uri("https://jitpack.io") }
+        maven {
+            url = uri("https://maven.pkg.github.com/ugurbuga/inspecto")
+            credentials {
+                username = "ugurbuga"
+                password = providers.gradleProperty("gpr.key").orNull ?: System.getenv("GITHUB_TOKEN") ?: ""
+            }
+        }
+        maven {
+            url = uri("https://maven.pkg.github.com/ugurbuga/previo")
+            credentials {
+                username = "ugurbuga"
+                password = providers.gradleProperty("gpr.key").orNull ?: System.getenv("GITHUB_TOKEN") ?: ""
+            }
+        }
     }
 }
 

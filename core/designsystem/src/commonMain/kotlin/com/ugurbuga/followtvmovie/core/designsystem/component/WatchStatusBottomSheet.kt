@@ -176,9 +176,9 @@ private fun WatchStatusItem(
     }
 }
 
-@Preview
+@Preview(name = "[Component] [8] [WatchStatusBottomSheet] [Light]")
 @Composable
-private fun WatchStatusBottomSheetLightPreview() {
+fun WatchStatusBottomSheetLightPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.LIGHT) {
         Surface {
             WatchStatusBottomSheetContent(
@@ -190,9 +190,9 @@ private fun WatchStatusBottomSheetLightPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Component] [8] [WatchStatusBottomSheet] [Dark]")
 @Composable
-private fun WatchStatusBottomSheetDarkPreview() {
+fun WatchStatusBottomSheetDarkPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.DARK) {
         Surface {
             WatchStatusBottomSheetContent(

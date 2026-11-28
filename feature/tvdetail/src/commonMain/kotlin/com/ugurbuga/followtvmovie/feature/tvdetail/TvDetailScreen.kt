@@ -704,10 +704,10 @@ private val sampleTvShowDetailWithUrls = TvShowDetail(
     recommendations = emptyList(),
 )
 
-@Preview
+@Preview(name = "[Screen] [13] [TvDetailScreen] [Light]")
 @Composable
-private fun TvDetailDarkPreview() {
-    FollowTvMovieTheme(themeMode = ThemeMode.DARK) {
+fun TvDetailScreenLightPreview() {
+    FollowTvMovieTheme(themeMode = ThemeMode.LIGHT) {
         TvDetailScreen(
             state = TvDetailUiState(isLoading = false, tvShow = sampleTvShowDetailWithUrls),
             onBackClick = {},
@@ -716,10 +716,10 @@ private fun TvDetailDarkPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Screen] [13] [TvDetailScreen] [Dark]")
 @Composable
-private fun TvDetailLightPreview() {
-    FollowTvMovieTheme(themeMode = ThemeMode.LIGHT) {
+fun TvDetailScreenDarkPreview() {
+    FollowTvMovieTheme(themeMode = ThemeMode.DARK) {
         TvDetailScreen(
             state = TvDetailUiState(isLoading = false, tvShow = sampleTvShowDetailWithUrls),
             onBackClick = {},

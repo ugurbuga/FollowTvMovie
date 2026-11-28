@@ -42,9 +42,9 @@ fun FollowTvBackButton(
     }
 }
 
-@androidx.compose.ui.tooling.preview.Preview
+@androidx.compose.ui.tooling.preview.Preview(name = "[Component] [1] [FollowTvBackButton] [Light]")
 @Composable
-private fun FollowTvBackButtonLightPreview() {
+fun FollowTvBackButtonLightPreview() {
     com.ugurbuga.followtvmovie.core.designsystem.theme.FollowTvMovieTheme(
         themeMode = com.ugurbuga.followtvmovie.core.designsystem.theme.ThemeMode.LIGHT,
     ) {
@@ -52,9 +52,9 @@ private fun FollowTvBackButtonLightPreview() {
     }
 }
 
-@androidx.compose.ui.tooling.preview.Preview
+@androidx.compose.ui.tooling.preview.Preview(name = "[Component] [1] [FollowTvBackButton] [Dark]")
 @Composable
-private fun FollowTvBackButtonDarkPreview() {
+fun FollowTvBackButtonDarkPreview() {
     com.ugurbuga.followtvmovie.core.designsystem.theme.FollowTvMovieTheme(
         themeMode = com.ugurbuga.followtvmovie.core.designsystem.theme.ThemeMode.DARK,
     ) {

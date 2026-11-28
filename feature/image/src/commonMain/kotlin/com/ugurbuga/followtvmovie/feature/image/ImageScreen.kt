@@ -309,9 +309,9 @@ private fun ZoomableImage(
     }
 }
 
-@Preview
+@Preview(name = "[Screen] [16] [ImageScreen] [Light]")
 @Composable
-private fun ImageScreenLightPreview() {
+fun ImageScreenLightPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.LIGHT) {
         ImageScreen(
             state = ImageUiState(imageUrls = listOf(""), currentIndex = 0),
@@ -320,9 +320,9 @@ private fun ImageScreenLightPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Screen] [16] [ImageScreen] [Dark]")
 @Composable
-private fun ImageScreenDarkPreview() {
+fun ImageScreenDarkPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.DARK) {
         ImageScreen(
             state = ImageUiState(imageUrls = listOf(""), currentIndex = 0),

@@ -169,9 +169,9 @@ private fun ActorItemCard(
     }
 }
 
-@Preview
+@Preview(name = "[Screen] [7] [ActorsScreen] [Light]")
 @Composable
-private fun ActorsScreenLightPreview() {
+fun ActorsScreenLightPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.LIGHT) {
         ActorsScreen(
             state = ActorsUiState(
@@ -199,9 +199,9 @@ private fun ActorsScreenLightPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Screen] [7] [ActorsScreen] [Dark]")
 @Composable
-private fun ActorsScreenDarkPreview() {
+fun ActorsScreenDarkPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.DARK) {
         ActorsScreen(
             state = ActorsUiState(

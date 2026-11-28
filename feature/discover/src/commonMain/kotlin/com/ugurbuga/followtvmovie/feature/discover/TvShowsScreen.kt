@@ -122,9 +122,9 @@ fun TvShowsScreen(
     }
 }
 
-@Preview
+@Preview(name = "[Screen] [4] [TvShowsScreen] [Light]")
 @Composable
-private fun TvShowsScreenLightPreview() {
+fun TvShowsScreenLightPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.LIGHT) {
         TvShowsScreen(
             state = TvShowsUiState(
@@ -137,9 +137,9 @@ private fun TvShowsScreenLightPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Screen] [4] [TvShowsScreen] [Dark]")
 @Composable
-private fun TvShowsScreenDarkPreview() {
+fun TvShowsScreenDarkPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.DARK) {
         TvShowsScreen(
             state = TvShowsUiState(

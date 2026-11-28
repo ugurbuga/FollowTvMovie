@@ -111,9 +111,9 @@ fun ExpandableOverviewText(
     )
 }
 
-@Preview
+@Preview(name = "[Component] [4] [ExpandableOverviewText] [Light]")
 @Composable
-private fun ExpandableOverviewTextLightPreview() {
+fun ExpandableOverviewTextLightPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.LIGHT) {
         Box(modifier = Modifier.padding(16.dp)) {
             ExpandableOverviewText(
@@ -123,9 +123,9 @@ private fun ExpandableOverviewTextLightPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Component] [4] [ExpandableOverviewText] [Dark]")
 @Composable
-private fun ExpandableOverviewTextDarkPreview() {
+fun ExpandableOverviewTextDarkPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.DARK) {
         Box(modifier = Modifier.padding(16.dp)) {
             ExpandableOverviewText(

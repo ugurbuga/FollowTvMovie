@@ -32,6 +32,8 @@ import com.ugurbuga.followtvmovie.core.designsystem.theme.AccentPink
 import com.ugurbuga.followtvmovie.core.designsystem.theme.FollowTvMovieTheme
 import com.ugurbuga.followtvmovie.core.designsystem.theme.ThemeMode
 import com.ugurbuga.followtvmovie.core.domain.settings.LanguageMode
+import com.ugurbuga.inspecto.Inspecto
+import com.ugurbuga.previo.runtime.Previo
 import followtvmovie.core.designsystem.generated.resources.Res
 import followtvmovie.core.designsystem.generated.resources.dark
 import followtvmovie.core.designsystem.generated.resources.english
@@ -58,6 +60,8 @@ fun SettingsRoute(
         onBackClick = onBackClick,
         onSelectThemeMode = viewModel::selectThemeMode,
         onSelectLanguageMode = viewModel::selectLanguageMode,
+        onInspectoClick = Inspecto::launch,
+        onPrevioClick = Previo::launch,
     )
 }
 
@@ -67,6 +71,8 @@ fun SettingsScreen(
     onBackClick: () -> Unit,
     onSelectThemeMode: (ThemeMode) -> Unit,
     onSelectLanguageMode: (LanguageMode) -> Unit,
+    onInspectoClick: () -> Unit = {},
+    onPrevioClick: () -> Unit = {},
 ) {
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -196,6 +202,41 @@ fun SettingsScreen(
                     )
                 }
             }
+
+            Spacer(Modifier.height(16.dp))
+
+            // Developer Tools (Inspecto & Previo) Section
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(MaterialTheme.colorScheme.surface)
+                    .padding(16.dp),
+            ) {
+                Text(
+                    text = "Developer Tools (Inspecto & Previo)",
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                Spacer(Modifier.height(12.dp))
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    SettingFilterChip(
+                        label = "🔍 Inspecto",
+                        selected = false,
+                        onClick = onInspectoClick,
+                    )
+                    SettingFilterChip(
+                        label = "🎨 Previo",
+                        selected = false,
+                        onClick = onPrevioClick,
+                    )
+                }
+            }
         }
     }
 }
@@ -230,9 +271,9 @@ private fun SettingFilterChip(
     )
 }
 
-@Preview
+@Preview(name = "[Screen] [11] [SettingsScreen] [Light]")
 @Composable
-private fun SettingsScreenLightPreview() {
+fun SettingsScreenLightPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.LIGHT) {
         SettingsScreen(
             state = SettingsUiState(
@@ -242,13 +283,15 @@ private fun SettingsScreenLightPreview() {
             onBackClick = {},
             onSelectThemeMode = {},
             onSelectLanguageMode = {},
+            onInspectoClick = {},
+            onPrevioClick = {},
         )
     }
 }
 
-@Preview
+@Preview(name = "[Screen] [11] [SettingsScreen] [Dark]")
 @Composable
-private fun SettingsScreenDarkPreview() {
+fun SettingsScreenDarkPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.DARK) {
         SettingsScreen(
             state = SettingsUiState(
@@ -258,6 +301,8 @@ private fun SettingsScreenDarkPreview() {
             onBackClick = {},
             onSelectThemeMode = {},
             onSelectLanguageMode = {},
+            onInspectoClick = {},
+            onPrevioClick = {},
         )
     }
 }

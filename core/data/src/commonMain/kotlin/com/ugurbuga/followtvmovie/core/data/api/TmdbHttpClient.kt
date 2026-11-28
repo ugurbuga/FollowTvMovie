@@ -1,5 +1,6 @@
 package com.ugurbuga.followtvmovie.core.data.api
 
+import com.ugurbuga.inspecto.InspectoKtorLogging
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
@@ -8,6 +9,8 @@ import kotlinx.serialization.json.Json
 
 fun createTmdbHttpClient(): HttpClient = HttpClient {
     expectSuccess = true
+
+    install(InspectoKtorLogging)
 
     install(ContentNegotiation) {
         json(Json {

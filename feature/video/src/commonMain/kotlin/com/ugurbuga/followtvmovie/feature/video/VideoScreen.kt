@@ -77,9 +77,9 @@ fun VideoScreen(
     }
 }
 
-@Preview
+@Preview(name = "[Screen] [15] [VideoScreen] [Light]")
 @Composable
-private fun VideoScreenLightPreview() {
+fun VideoScreenLightPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.LIGHT) {
         VideoScreen(
             state = VideoUiState(videoKey = "dQw4w9WgXcQ"),
@@ -88,9 +88,9 @@ private fun VideoScreenLightPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Screen] [15] [VideoScreen] [Dark]")
 @Composable
-private fun VideoScreenDarkPreview() {
+fun VideoScreenDarkPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.DARK) {
         VideoScreen(
             state = VideoUiState(videoKey = "dQw4w9WgXcQ"),

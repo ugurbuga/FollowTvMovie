@@ -437,36 +437,9 @@ private fun TvListSection(title: String, tvShows: List<TvShow>, onTvShowClick: (
     }
 }
 
-@Preview
+@Preview(name = "[Screen] [14] [PersonDetailScreen] [Light]")
 @Composable
-private fun PersonDetailScreenDarkPreview() {
-    FollowTvMovieTheme(themeMode = ThemeMode.DARK) {
-        PersonDetailScreen(
-            state = PersonDetailUiState(
-                isLoading = false,
-                person = PersonDetail(
-                    id = 1,
-                    name = "Christian Bale",
-                    biography = "Christian Charles Philip Bale is an English actor...",
-                    birthday = "1974-01-30",
-                    deathday = null,
-                    placeOfBirth = "Haverfordwest, Pembrokeshire, Wales, UK",
-                    profilePath = null,
-                    knownForDepartment = "Acting",
-                    movies = emptyList(),
-                    tvShows = emptyList(),
-                ),
-                savedStatus = WatchStatus.FAVORITE,
-            ),
-            onBackClick = {},
-            onRetry = {},
-        )
-    }
-}
-
-@Preview
-@Composable
-private fun PersonDetailScreenLightPreview() {
+fun PersonDetailScreenLightPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.LIGHT) {
         PersonDetailScreen(
             state = PersonDetailUiState(
@@ -484,6 +457,33 @@ private fun PersonDetailScreenLightPreview() {
                     tvShows = emptyList(),
                 ),
                 savedStatus = null,
+            ),
+            onBackClick = {},
+            onRetry = {},
+        )
+    }
+}
+
+@Preview(name = "[Screen] [14] [PersonDetailScreen] [Dark]")
+@Composable
+fun PersonDetailScreenDarkPreview() {
+    FollowTvMovieTheme(themeMode = ThemeMode.DARK) {
+        PersonDetailScreen(
+            state = PersonDetailUiState(
+                isLoading = false,
+                person = PersonDetail(
+                    id = 1,
+                    name = "Christian Bale",
+                    biography = "Christian Charles Philip Bale is an English actor...",
+                    birthday = "1974-01-30",
+                    deathday = null,
+                    placeOfBirth = "Haverfordwest, Pembrokeshire, Wales, UK",
+                    profilePath = null,
+                    knownForDepartment = "Acting",
+                    movies = emptyList(),
+                    tvShows = emptyList(),
+                ),
+                savedStatus = WatchStatus.FAVORITE,
             ),
             onBackClick = {},
             onRetry = {},

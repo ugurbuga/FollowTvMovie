@@ -194,9 +194,9 @@ fun PosterCard(
     }
 }
 
-@Preview
+@Preview(name = "[Component] [6] [PosterCard] [WithPoster Dark]")
 @Composable
-private fun PosterCardWithPosterDarkPreview() {
+fun PosterCardWithPosterDarkPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.DARK) {
         Box(modifier = Modifier.padding(16.dp)) {
             PosterCard(
@@ -208,9 +208,9 @@ private fun PosterCardWithPosterDarkPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Component] [6] [PosterCard] [WithPoster Light]")
 @Composable
-private fun PosterCardWithPosterLightPreview() {
+fun PosterCardWithPosterLightPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.LIGHT) {
         Box(modifier = Modifier.padding(16.dp)) {
             PosterCard(
@@ -222,9 +222,9 @@ private fun PosterCardWithPosterLightPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Component] [6] [PosterCard] [Placeholder Dark]")
 @Composable
-private fun PosterCardPlaceholderDarkPreview() {
+fun PosterCardPlaceholderDarkPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.DARK) {
         Box(modifier = Modifier.padding(16.dp)) {
             PosterCard(
@@ -236,9 +236,9 @@ private fun PosterCardPlaceholderDarkPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Component] [6] [PosterCard] [Placeholder Light]")
 @Composable
-private fun PosterCardPlaceholderLightPreview() {
+fun PosterCardPlaceholderLightPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.LIGHT) {
         Box(modifier = Modifier.padding(16.dp)) {
             PosterCard(
@@ -250,9 +250,9 @@ private fun PosterCardPlaceholderLightPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Component] [6] [PosterCard] [ThreeLines Dark]")
 @Composable
-private fun PosterCardThreeLinesDarkPreview() {
+fun PosterCardThreeLinesDarkPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.DARK) {
         Box(modifier = Modifier.padding(16.dp)) {
             PosterCard(
@@ -264,9 +264,9 @@ private fun PosterCardThreeLinesDarkPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Component] [6] [PosterCard] [ThreeLines Light]")
 @Composable
-private fun PosterCardThreeLinesLightPreview() {
+fun PosterCardThreeLinesLightPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.LIGHT) {
         Box(modifier = Modifier.padding(16.dp)) {
             PosterCard(

@@ -691,10 +691,10 @@ private val sampleMovieDetailWithUrls = MovieDetail(
     recommendations = emptyList(),
 )
 
-@Preview
+@Preview(name = "[Screen] [12] [MovieDetailScreen] [Light]")
 @Composable
-private fun MovieDetailDarkPreview() {
-    FollowTvMovieTheme(themeMode = ThemeMode.DARK) {
+fun MovieDetailScreenLightPreview() {
+    FollowTvMovieTheme(themeMode = ThemeMode.LIGHT) {
         MovieDetailScreen(
             state = MovieDetailUiState(isLoading = false, movie = sampleMovieDetailWithUrls),
             onBackClick = {},
@@ -703,10 +703,10 @@ private fun MovieDetailDarkPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Screen] [12] [MovieDetailScreen] [Dark]")
 @Composable
-private fun MovieDetailLightPreview() {
-    FollowTvMovieTheme(themeMode = ThemeMode.LIGHT) {
+fun MovieDetailScreenDarkPreview() {
+    FollowTvMovieTheme(themeMode = ThemeMode.DARK) {
         MovieDetailScreen(
             state = MovieDetailUiState(isLoading = false, movie = sampleMovieDetailWithUrls),
             onBackClick = {},

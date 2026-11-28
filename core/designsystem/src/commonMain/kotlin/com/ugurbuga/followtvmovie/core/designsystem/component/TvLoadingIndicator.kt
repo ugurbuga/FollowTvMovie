@@ -105,9 +105,9 @@ fun TvLoadingIndicator(
     }
 }
 
-@Preview
+@Preview(name = "[Component] [7] [TvLoadingIndicator] [Light]")
 @Composable
-private fun TvLoadingIndicatorLightPreview() {
+fun TvLoadingIndicatorLightPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.LIGHT) {
         Box(
             modifier = Modifier
@@ -120,9 +120,9 @@ private fun TvLoadingIndicatorLightPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Component] [7] [TvLoadingIndicator] [Dark]")
 @Composable
-private fun TvLoadingIndicatorDarkPreview() {
+fun TvLoadingIndicatorDarkPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.DARK) {
         Box(
             modifier = Modifier

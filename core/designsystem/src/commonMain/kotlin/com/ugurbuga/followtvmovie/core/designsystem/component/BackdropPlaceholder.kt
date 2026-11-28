@@ -72,9 +72,9 @@ fun BackdropPlaceholder(
     }
 }
 
-@Preview
+@Preview(name = "[Component] [2] [BackdropPlaceholder] [Light]")
 @Composable
-private fun BackdropPlaceholderLightPreview() {
+fun BackdropPlaceholderLightPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.LIGHT) {
         Box(modifier = Modifier.size(width = 360.dp, height = 240.dp)) {
             BackdropPlaceholder()
@@ -82,9 +82,9 @@ private fun BackdropPlaceholderLightPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Component] [2] [BackdropPlaceholder] [Dark]")
 @Composable
-private fun BackdropPlaceholderDarkPreview() {
+fun BackdropPlaceholderDarkPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.DARK) {
         Box(modifier = Modifier.size(width = 360.dp, height = 240.dp)) {
             BackdropPlaceholder()

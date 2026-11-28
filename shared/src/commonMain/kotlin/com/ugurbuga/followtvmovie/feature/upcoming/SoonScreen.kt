@@ -329,9 +329,9 @@ private fun SoonTimelineRow(
     }
 }
 
-@Preview
+@Preview(name = "[Screen] [10] [SoonScreen] [Light]")
 @Composable
-private fun SoonScreenLightPreview() {
+fun SoonScreenLightPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.LIGHT) {
         SoonScreen(
             state = SoonUiState(
@@ -360,9 +360,9 @@ private fun SoonScreenLightPreview() {
     }
 }
 
-@Preview
+@Preview(name = "[Screen] [10] [SoonScreen] [Dark]")
 @Composable
-private fun SoonScreenDarkPreview() {
+fun SoonScreenDarkPreview() {
     FollowTvMovieTheme(themeMode = ThemeMode.DARK) {
         SoonScreen(
             state = SoonUiState(
