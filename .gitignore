@@ -54,5 +54,8 @@ output.json
 dist/
 out/
 
+# Shared libraries symlink
+shared-libs
+
 # Project documentation & analysis references
 docs/
