@@ -6,6 +6,7 @@ import com.ugurbuga.followtvmovie.core.domain.common.Video
 data class MovieDetail(
     val id: Int,
     val title: String,
+    val originalTitle: String?,
     val overview: String,
     val releaseDate: String?,
     val posterPath: String?,

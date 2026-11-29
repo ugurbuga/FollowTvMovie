@@ -59,6 +59,7 @@ class DefaultMovieRepository(
         return MovieDetail(
             id = dto.id,
             title = dto.title,
+            originalTitle = dto.originalTitle,
             overview = dto.overview,
             releaseDate = dto.releaseDate,
             posterPath = dto.posterPath,

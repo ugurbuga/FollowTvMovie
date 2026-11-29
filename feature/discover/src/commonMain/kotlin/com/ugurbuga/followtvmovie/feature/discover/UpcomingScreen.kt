@@ -1,6 +1,6 @@
 package com.ugurbuga.followtvmovie.feature.discover
 
-import androidx.compose.foundation.clickable
+import com.ugurbuga.followtvmovie.core.designsystem.component.noRippleClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -112,7 +112,7 @@ fun UpcomingScreen(
                     Text(
                         text = stringResource(Res.string.try_again),
                         color = AccentPink,
-                        modifier = Modifier.clickable(onClick = onRetry).padding(10.dp),
+                        modifier = Modifier.noRippleClickable(onClick = onRetry).padding(10.dp),
                     )
                 }
                 state.movies.isEmpty() -> Box(

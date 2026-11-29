@@ -1,7 +1,7 @@
 package com.ugurbuga.followtvmovie.feature.upcoming
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import com.ugurbuga.followtvmovie.core.designsystem.component.noRippleClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -192,7 +192,7 @@ private fun SoonTimelineRow(
         modifier = Modifier
             .fillMaxWidth()
             .height(130.dp)
-            .clickable(onClick = onClick)
+            .noRippleClickable(onClick = onClick)
             .padding(horizontal = 20.dp),
     ) {
         // Timeline vertical line segments with smooth gradient

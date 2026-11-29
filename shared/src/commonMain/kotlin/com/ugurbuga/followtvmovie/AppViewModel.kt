@@ -3,6 +3,7 @@ package com.ugurbuga.followtvmovie
 import androidx.lifecycle.ViewModel
 import com.ugurbuga.followtvmovie.core.data.local.applyPlatformLanguage
 import com.ugurbuga.followtvmovie.core.designsystem.theme.ThemeMode
+import com.ugurbuga.followtvmovie.core.domain.settings.AppTabId
 import com.ugurbuga.followtvmovie.core.domain.settings.LanguageMode
 import com.ugurbuga.followtvmovie.core.domain.settings.SettingsRepository
 import com.ugurbuga.followtvmovie.navigation.AppScreen
@@ -11,10 +12,23 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
+fun AppTabId.toAppScreen(): AppScreen {
+    return when (this) {
+        AppTabId.DISCOVER -> AppScreen.Discover
+        AppTabId.TV_SHOWS -> AppScreen.TvShows
+        AppTabId.MOVIES -> AppScreen.Movies
+        AppTabId.PERSONS -> AppScreen.Persons
+        AppTabId.SOON -> AppScreen.Soon
+    }
+}
+
 data class AppUiState(
     val backStack: List<AppScreen> = listOf(AppScreen.Discover),
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val languageMode: LanguageMode = LanguageMode.SYSTEM,
+    val tabOrder: List<AppTabId> = listOf(AppTabId.DISCOVER, AppTabId.TV_SHOWS, AppTabId.MOVIES, AppTabId.PERSONS, AppTabId.SOON),
+    val initialTab: AppTabId = AppTabId.DISCOVER,
+    val discoverRefreshTrigger: Long = 0L,
 ) {
     val currentScreen: AppScreen
         get() = backStack.lastOrNull() ?: AppScreen.Discover
@@ -43,6 +57,7 @@ class AppViewModel(
     private val settingsRepository: SettingsRepository,
 ) : ViewModel() {
     private val _uiState: MutableStateFlow<AppUiState>
+    private var settingsOpenedLanguage: LanguageMode? = null
 
     init {
         val initialTheme = try {
@@ -51,13 +66,18 @@ class AppViewModel(
             ThemeMode.SYSTEM
         }
         val initialLanguage = settingsRepository.getLanguageMode()
+        val tabOrder = settingsRepository.getTabOrder()
+        val initialTab = settingsRepository.getInitialTab()
 
         applyPlatformLanguage(if (initialLanguage == LanguageMode.SYSTEM) null else initialLanguage.code)
 
         _uiState = MutableStateFlow(
             AppUiState(
+                backStack = listOf(initialTab.toAppScreen()),
                 themeMode = initialTheme,
                 languageMode = initialLanguage,
+                tabOrder = tabOrder,
+                initialTab = initialTab,
             )
         )
     }
@@ -121,6 +141,7 @@ class AppViewModel(
     }
 
     fun openSettings() {
+        settingsOpenedLanguage = _uiState.value.languageMode
         navigateTo(AppScreen.Settings)
     }
 
@@ -129,7 +150,13 @@ class AppViewModel(
     }
 
     fun closeSettings() {
+        val currentLang = _uiState.value.languageMode
+        val langChanged = settingsOpenedLanguage != null && settingsOpenedLanguage != currentLang
+        settingsOpenedLanguage = null
         navigateBack()
+        if (langChanged) {
+            _uiState.update { it.copy(discoverRefreshTrigger = it.discoverRefreshTrigger + 1) }
+        }
     }
 
     fun updateThemeMode(mode: ThemeMode) {
@@ -141,5 +168,15 @@ class AppViewModel(
         settingsRepository.setLanguageMode(mode)
         applyPlatformLanguage(if (mode == LanguageMode.SYSTEM) null else mode.code)
         _uiState.update { it.copy(languageMode = mode) }
+    }
+
+    fun updateTabOrder(order: List<AppTabId>) {
+        settingsRepository.setTabOrder(order)
+        _uiState.update { it.copy(tabOrder = order) }
+    }
+
+    fun updateInitialTab(tab: AppTabId) {
+        settingsRepository.setInitialTab(tab)
+        _uiState.update { it.copy(initialTab = tab) }
     }
 }

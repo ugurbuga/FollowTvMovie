@@ -3,7 +3,7 @@ package com.ugurbuga.followtvmovie.feature.persondetail
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import com.ugurbuga.followtvmovie.core.designsystem.component.noRippleClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -119,7 +119,7 @@ fun PersonDetailScreen(
                 Text(
                     text = stringResource(Res.string.try_again),
                     color = AccentPink,
-                    modifier = Modifier.clickable(onClick = onRetry).padding(10.dp),
+                    modifier = Modifier.noRippleClickable(onClick = onRetry).padding(10.dp),
                 )
             }
             state.person != null -> {

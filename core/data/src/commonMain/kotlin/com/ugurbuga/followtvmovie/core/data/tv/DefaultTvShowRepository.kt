@@ -31,6 +31,7 @@ class DefaultTvShowRepository(private val api: TmdbApi) : TvShowRepository {
         return TvShowDetail(
             id = dto.id,
             name = dto.name,
+            originalName = dto.originalName,
             overview = dto.overview,
             firstAirDate = dto.firstAirDate,
             posterPath = dto.posterPath,

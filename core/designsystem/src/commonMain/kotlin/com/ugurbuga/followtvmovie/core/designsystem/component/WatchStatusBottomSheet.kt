@@ -1,6 +1,5 @@
 package com.ugurbuga.followtvmovie.core.designsystem.component
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -151,7 +150,7 @@ private fun WatchStatusItem(
         color = backgroundColor,
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick),
+            .noRippleClickable(onClick = onClick),
     ) {
         Row(
             modifier = Modifier

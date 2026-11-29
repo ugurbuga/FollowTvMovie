@@ -1,7 +1,7 @@
 package com.ugurbuga.followtvmovie.feature.discover
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import com.ugurbuga.followtvmovie.core.designsystem.component.noRippleClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -108,7 +108,7 @@ fun PersonsScreen(
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clickable { onPersonClick(item.id) },
+                                .noRippleClickable { onPersonClick(item.id) },
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             Box(

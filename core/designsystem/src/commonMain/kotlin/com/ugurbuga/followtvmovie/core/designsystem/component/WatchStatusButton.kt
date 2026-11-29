@@ -1,6 +1,5 @@
 package com.ugurbuga.followtvmovie.core.designsystem.component
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -58,7 +57,7 @@ fun WatchStatusButton(
     Surface(
         shape = RoundedCornerShape(20.dp),
         color = backgroundColor,
-        modifier = modifier.clickable(onClick = onClick),
+        modifier = modifier.noRippleClickable(onClick = onClick),
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),

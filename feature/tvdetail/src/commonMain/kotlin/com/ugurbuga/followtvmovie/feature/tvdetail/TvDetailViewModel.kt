@@ -60,7 +60,11 @@ class TvDetailViewModel(
     fun onSaveButtonClick(): Boolean {
         val tvShow = _uiState.value.tvShow ?: return false
         if (isFutureDate(tvShow.firstAirDate)) {
-            setWatchStatus(WatchStatus.WATCH_LATER, isAuto = true)
+            if (_uiState.value.savedStatus != null) {
+                removeFromSaved()
+            } else {
+                setWatchStatus(WatchStatus.WATCH_LATER, isAuto = true)
+            }
             return false
         } else {
             return true

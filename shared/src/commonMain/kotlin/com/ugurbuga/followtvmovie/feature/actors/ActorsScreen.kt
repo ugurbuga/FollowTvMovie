@@ -1,7 +1,7 @@
 package com.ugurbuga.followtvmovie.feature.actors
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import com.ugurbuga.followtvmovie.core.designsystem.component.noRippleClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -131,7 +131,7 @@ private fun ActorItemCard(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick),
+            .noRippleClickable(onClick = onClick),
     ) {
         Box(
             modifier = Modifier

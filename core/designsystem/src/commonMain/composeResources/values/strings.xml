@@ -90,6 +90,8 @@
     <string name="system">System</string>
     <string name="light">Light</string>
     <string name="dark">Dark</string>
+    <string name="tab_order_selection">Tab Order</string>
+    <string name="initial_tab_selection">Opening Tab</string>
 
     <!-- Search -->
     <string name="search_placeholder">Search movies, TV shows, persons...</string>

@@ -90,6 +90,8 @@
     <string name="system">Sistem</string>
     <string name="light">Açık</string>
     <string name="dark">Koyu</string>
+    <string name="tab_order_selection">Sekme Sıralaması</string>
+    <string name="initial_tab_selection">Açılış Sekmesi</string>
 
     <!-- Search -->
     <string name="search_placeholder">Film, dizi, oyuncu ara...</string>

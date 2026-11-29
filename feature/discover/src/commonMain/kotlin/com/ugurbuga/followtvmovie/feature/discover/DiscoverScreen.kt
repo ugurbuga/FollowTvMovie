@@ -2,7 +2,7 @@ package com.ugurbuga.followtvmovie.feature.discover
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import com.ugurbuga.followtvmovie.core.designsystem.component.noRippleClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -174,7 +174,7 @@ private fun DiscoverTopBar(
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier
                     .size(24.dp)
-                    .clickable(onClick = onSearchClick),
+                    .noRippleClickable(onClick = onSearchClick),
             )
             Icon(
                 imageVector = Icons.Default.Settings,
@@ -182,7 +182,7 @@ private fun DiscoverTopBar(
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier
                     .size(24.dp)
-                    .clickable(onClick = onSettingsClick),
+                    .noRippleClickable(onClick = onSettingsClick),
             )
         }
     }
@@ -302,7 +302,7 @@ private fun ErrorContent(message: String, onRetry: () -> Unit) {
         Text(
             text = stringResource(Res.string.try_again),
             color = AccentPink,
-            modifier = Modifier.clickable(onClick = onRetry).padding(10.dp),
+            modifier = Modifier.noRippleClickable(onClick = onRetry).padding(10.dp),
         )
     }
 }

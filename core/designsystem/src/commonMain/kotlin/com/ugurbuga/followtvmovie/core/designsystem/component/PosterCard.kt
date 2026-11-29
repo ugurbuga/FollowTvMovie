@@ -1,7 +1,6 @@
 package com.ugurbuga.followtvmovie.core.designsystem.component
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -66,7 +65,7 @@ fun PosterCard(
             .size(width = 132.dp, height = 210.dp)
             .clip(RoundedCornerShape(10.dp))
             .background(cardBg)
-            .clickable(onClick = onClick),
+            .noRippleClickable(onClick = onClick),
     ) {
         if (posterPath != null) {
             var isImageLoading by remember(posterPath) { mutableStateOf(true) }

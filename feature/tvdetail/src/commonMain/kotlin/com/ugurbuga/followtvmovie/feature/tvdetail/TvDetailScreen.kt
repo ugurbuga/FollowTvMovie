@@ -3,7 +3,7 @@ package com.ugurbuga.followtvmovie.feature.tvdetail
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import com.ugurbuga.followtvmovie.core.designsystem.component.noRippleClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -160,7 +160,7 @@ fun TvDetailScreen(
                 Text(
                     text = stringResource(Res.string.try_again),
                     color = AccentPink,
-                    modifier = Modifier.clickable(onClick = onRetry).padding(10.dp),
+                    modifier = Modifier.noRippleClickable(onClick = onRetry).padding(10.dp),
                 )
             }
             state.tvShow != null -> {
@@ -256,16 +256,30 @@ fun TvDetailScreen(
                         }
 
                         item {
-                            Text(
-                                text = tv.name,
-                                color = MaterialTheme.colorScheme.onBackground,
-                                fontSize = 20.sp,
-                                fontWeight = FontWeight.Bold,
-                                textAlign = TextAlign.Center,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 20.dp),
-                            )
+                            Column(
+                                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(4.dp),
+                            ) {
+                                Text(
+                                    text = tv.name,
+                                    color = MaterialTheme.colorScheme.onBackground,
+                                    fontSize = 20.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    textAlign = TextAlign.Center,
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
+                                if (!tv.originalName.isNullOrBlank() && tv.originalName != tv.name) {
+                                    Text(
+                                        text = "(${tv.originalName})",
+                                        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
+                                        fontSize = 14.sp,
+                                        fontWeight = FontWeight.Medium,
+                                        textAlign = TextAlign.Center,
+                                        modifier = Modifier.fillMaxWidth(),
+                                    )
+                                }
+                            }
                         }
 
                         item {
@@ -481,7 +495,7 @@ private fun VideosSection(videos: List<Video>, onVideoClick: (String) -> Unit) {
                         .size(width = 200.dp, height = 120.dp)
                         .clip(RoundedCornerShape(12.dp))
                         .background(MaterialTheme.colorScheme.surfaceVariant)
-                        .clickable(onClick = { onVideoClick(video.key) }),
+                        .noRippleClickable(onClick = { onVideoClick(video.key) }),
                 ) {
                     AsyncImage(
                         model = "https://img.youtube.com/vi/${video.key}/hqdefault.jpg",
@@ -554,7 +568,7 @@ private fun CastSection(casts: List<Cast>, onCastClick: (Int) -> Unit) {
                 Column(
                     modifier = Modifier
                         .width(90.dp)
-                        .clickable { onCastClick(cast.id) },
+                        .noRippleClickable { onCastClick(cast.id) },
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Box(
@@ -623,7 +637,7 @@ private fun ImagesSection(images: List<String>, onImageClick: (List<String>, Int
                         .size(width = 180.dp, height = 110.dp)
                         .clip(RoundedCornerShape(8.dp))
                         .background(MaterialTheme.colorScheme.surface)
-                        .clickable(onClick = {
+                        .noRippleClickable(onClick = {
                             val fullUrls = images.map { "$IMAGE_BASE_URL$it" }
                             onImageClick(fullUrls, index)
                         }),
@@ -689,6 +703,7 @@ private fun RatingBadge(rating: Double) {
 private val sampleTvShowDetailWithUrls = TvShowDetail(
     id = 1396,
     name = "Breaking Bad",
+    originalName = "Breaking Bad",
     overview = "Walter White, a New Mexico chemistry teacher...",
     firstAirDate = "2008-01-20",
     posterPath = "/ggFHVNu6YYI5L9pCfOacjizRGt.jpg",

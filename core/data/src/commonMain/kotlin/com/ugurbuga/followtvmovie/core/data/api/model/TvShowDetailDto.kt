@@ -7,6 +7,7 @@ import kotlinx.serialization.Serializable
 data class TvShowDetailDto(
     @SerialName("id") val id: Int,
     @SerialName("name") val name: String,
+    @SerialName("original_name") val originalName: String? = null,
     @SerialName("overview") val overview: String = "",
     @SerialName("first_air_date") val firstAirDate: String? = null,
     @SerialName("poster_path") val posterPath: String? = null,

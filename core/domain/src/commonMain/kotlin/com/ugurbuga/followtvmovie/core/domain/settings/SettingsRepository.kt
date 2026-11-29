@@ -5,4 +5,8 @@ interface SettingsRepository {
     fun setThemeMode(mode: String)
     fun getLanguageMode(): LanguageMode
     fun setLanguageMode(mode: LanguageMode)
+    fun getTabOrder(): List<AppTabId>
+    fun setTabOrder(order: List<AppTabId>)
+    fun getInitialTab(): AppTabId
+    fun setInitialTab(tab: AppTabId)
 }

@@ -4,6 +4,13 @@ All AI assistants, LLMs, and agents working on the **FollowTvMovie** repository 
 
 ---
 
+## 📦 Shared Version Catalog (`libs.versions.toml`) Rules
+1. **Central Master Catalog (`~/shared-libs/libs.versions.toml`)**: The file `~/shared-libs/libs.versions.toml` (located at `System.getProperty("user.home") + "/shared-libs/libs.versions.toml"`) is the single, common master version catalog across ALL user projects.
+2. **Adding/Modifying Dependencies**: Whenever you add a new library dependency or update a library version for this project, you MUST modify the central master catalog file at `~/shared-libs/libs.versions.toml`.
+3. **Pre-Sync Overwrite**: Every time a Gradle sync or build is initiated, `settings.gradle.kts` automatically copies `~/shared-libs/libs.versions.toml` into the project's local `gradle/libs.versions.toml` before dependency resolution executes. Do NOT make standalone changes to `gradle/libs.versions.toml` without updating the central file.
+
+---
+
 ## 🔍 Mandatory Pre-Task File Inspection
 Before starting any new task, answering architectural questions, or making code modifications:
 1. **Read [PROJECT_OVERVIEW.md](file:///Users/ugurbuga/AndroidStudioProjects/FollowTvMovie/docs/PROJECT_OVERVIEW.md)**: This is the single source of truth for current project architecture, module structure, dependencies, and completed features.

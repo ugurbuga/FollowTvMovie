@@ -36,6 +36,7 @@ import com.ugurbuga.followtvmovie.core.designsystem.theme.FollowTvMovieTheme
 import com.ugurbuga.followtvmovie.core.designsystem.theme.ThemeMode
 import com.ugurbuga.followtvmovie.core.designsystem.theme.getLeagueSpartanFontFamily
 import com.ugurbuga.followtvmovie.core.designsystem.theme.getTypography
+import com.ugurbuga.followtvmovie.core.domain.settings.AppTabId
 import com.ugurbuga.followtvmovie.core.domain.settings.LanguageMode
 import com.ugurbuga.followtvmovie.di.appModule
 import com.ugurbuga.followtvmovie.feature.actors.ActorsRoute
@@ -109,96 +110,26 @@ fun App() {
                                 contentColor = MaterialTheme.colorScheme.onSurface,
                             ) {
                                 val activeTab = state.activeBottomTab
-
-                                // 1. Keşfet
-                                NavigationBarItem(
-                                    selected = activeTab is AppScreen.Discover,
-                                    onClick = { appViewModel.selectTab(AppScreen.Discover) },
-                                    icon = {
-                                        Icon(
-                                            Icons.Default.Explore,
-                                            contentDescription = stringResource(Res.string.discover)
-                                        )
-                                    },
-                                    label = { Text(stringResource(Res.string.discover)) },
-                                    colors = NavigationBarItemDefaults.colors(
-                                        selectedIconColor = AccentPink,
-                                        selectedTextColor = AccentPink,
-                                        indicatorColor = AccentPink.copy(alpha = 0.15f),
-                                    ),
-                                )
-
-                                // 2. Diziler
-                                NavigationBarItem(
-                                    selected = activeTab is AppScreen.TvShows,
-                                    onClick = { appViewModel.selectTab(AppScreen.TvShows) },
-                                    icon = {
-                                        Icon(
-                                            Icons.Default.Tv,
-                                            contentDescription = stringResource(Res.string.tv_shows)
-                                        )
-                                    },
-                                    label = { Text(stringResource(Res.string.tv_shows)) },
-                                    colors = NavigationBarItemDefaults.colors(
-                                        selectedIconColor = AccentPink,
-                                        selectedTextColor = AccentPink,
-                                        indicatorColor = AccentPink.copy(alpha = 0.15f),
-                                    ),
-                                )
-
-                                // 3. Filmler
-                                NavigationBarItem(
-                                    selected = activeTab is AppScreen.Movies,
-                                    onClick = { appViewModel.selectTab(AppScreen.Movies) },
-                                    icon = {
-                                        Icon(
-                                            Icons.Default.Movie,
-                                            contentDescription = stringResource(Res.string.movies)
-                                        )
-                                    },
-                                    label = { Text(stringResource(Res.string.movies)) },
-                                    colors = NavigationBarItemDefaults.colors(
-                                        selectedIconColor = AccentPink,
-                                        selectedTextColor = AccentPink,
-                                        indicatorColor = AccentPink.copy(alpha = 0.15f),
-                                    ),
-                                )
-
-                                // 4. Oyuncular
-                                NavigationBarItem(
-                                    selected = activeTab is AppScreen.Persons,
-                                    onClick = { appViewModel.selectTab(AppScreen.Persons) },
-                                    icon = {
-                                        Icon(
-                                            Icons.Default.Person,
-                                            contentDescription = stringResource(Res.string.persons)
-                                        )
-                                    },
-                                    label = { Text(stringResource(Res.string.persons)) },
-                                    colors = NavigationBarItemDefaults.colors(
-                                        selectedIconColor = AccentPink,
-                                        selectedTextColor = AccentPink,
-                                        indicatorColor = AccentPink.copy(alpha = 0.15f),
-                                    ),
-                                )
-
-                                // 5. Gelecek (Soon)
-                                NavigationBarItem(
-                                    selected = activeTab is AppScreen.Soon,
-                                    onClick = { appViewModel.selectTab(AppScreen.Soon) },
-                                    icon = {
-                                        Icon(
-                                            Icons.Default.DateRange,
-                                            contentDescription = stringResource(Res.string.soon)
-                                        )
-                                    },
-                                    label = { Text(stringResource(Res.string.soon)) },
-                                    colors = NavigationBarItemDefaults.colors(
-                                        selectedIconColor = AccentPink,
-                                        selectedTextColor = AccentPink,
-                                        indicatorColor = AccentPink.copy(alpha = 0.15f),
-                                    ),
-                                )
+                                state.tabOrder.forEach { tabId ->
+                                    val (screen, icon, labelRes) = when (tabId) {
+                                        AppTabId.DISCOVER -> Triple(AppScreen.Discover, Icons.Default.Explore, Res.string.discover)
+                                        AppTabId.TV_SHOWS -> Triple(AppScreen.TvShows, Icons.Default.Tv, Res.string.tv_shows)
+                                        AppTabId.MOVIES -> Triple(AppScreen.Movies, Icons.Default.Movie, Res.string.movies)
+                                        AppTabId.PERSONS -> Triple(AppScreen.Persons, Icons.Default.Person, Res.string.persons)
+                                        AppTabId.SOON -> Triple(AppScreen.Soon, Icons.Default.DateRange, Res.string.soon)
+                                    }
+                                    NavigationBarItem(
+                                        selected = activeTab::class == screen::class,
+                                        onClick = { appViewModel.selectTab(screen) },
+                                        icon = { Icon(icon, contentDescription = stringResource(labelRes)) },
+                                        label = { Text(stringResource(labelRes)) },
+                                        colors = NavigationBarItemDefaults.colors(
+                                            selectedIconColor = AccentPink,
+                                            selectedTextColor = AccentPink,
+                                            indicatorColor = AccentPink.copy(alpha = 0.15f),
+                                        ),
+                                    )
+                                }
                             }
                         }
                     },
@@ -236,6 +167,11 @@ fun App() {
                                 when (screen) {
                                     is AppScreen.Discover -> {
                                         val discoverViewModel: DiscoverViewModel = koinViewModel()
+                                        androidx.compose.runtime.LaunchedEffect(state.discoverRefreshTrigger) {
+                                            if (state.discoverRefreshTrigger > 0L) {
+                                                discoverViewModel.refresh()
+                                            }
+                                        }
                                         DiscoverRoute(
                                             viewModel = discoverViewModel,
                                             onMovieClick = { movie -> appViewModel.selectMovie(movie.id) },
@@ -327,12 +263,22 @@ fun App() {
                                                             mode
                                                         )
                                                     },
+                                                    { order: List<AppTabId> ->
+                                                        appViewModel.updateTabOrder(
+                                                            order
+                                                        )
+                                                    },
+                                                    { tab: AppTabId ->
+                                                        appViewModel.updateInitialTab(
+                                                            tab
+                                                        )
+                                                    },
                                                 )
                                             },
                                         )
                                         SettingsRoute(
                                             viewModel = settingsViewModel,
-                                            onBackClick = { appViewModel.navigateBack() },
+                                            onBackClick = { appViewModel.closeSettings() },
                                         )
                                     }
 
@@ -447,10 +393,4 @@ fun App() {
             }
         }
     }
-}
-
-@Preview("[Test] [1] [Test] [Ugur]")
-@Composable
-fun UgurTest() {
-    Text("UgurTest")
 }

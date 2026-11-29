@@ -7,6 +7,7 @@ import kotlinx.serialization.Serializable
 data class MovieDetailDto(
     @SerialName("id") val id: Int,
     @SerialName("title") val title: String,
+    @SerialName("original_title") val originalTitle: String? = null,
     @SerialName("overview") val overview: String = "",
     @SerialName("release_date") val releaseDate: String? = null,
     @SerialName("poster_path") val posterPath: String? = null,

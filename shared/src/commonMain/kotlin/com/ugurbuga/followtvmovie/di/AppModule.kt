@@ -9,6 +9,7 @@ import com.ugurbuga.followtvmovie.core.data.repository.DefaultSavedMediaReposito
 import com.ugurbuga.followtvmovie.core.data.repository.DefaultSettingsRepository
 import com.ugurbuga.followtvmovie.core.data.tv.DefaultTvShowRepository
 import com.ugurbuga.followtvmovie.core.designsystem.theme.ThemeMode
+import com.ugurbuga.followtvmovie.core.domain.settings.AppTabId
 import com.ugurbuga.followtvmovie.core.domain.settings.LanguageMode
 import com.ugurbuga.followtvmovie.core.domain.settings.SettingsRepository
 import com.ugurbuga.followtvmovie.core.domain.favorite.GetSavedMediaItems
@@ -99,10 +100,14 @@ val appModule = module {
     viewModel { parameters ->
         val onThemeChanged: (ThemeMode) -> Unit = parameters.get()
         val onLanguageChanged: (LanguageMode) -> Unit = parameters.get()
+        val onTabOrderChanged: (List<AppTabId>) -> Unit = parameters.get()
+        val onInitialTabChanged: (AppTabId) -> Unit = parameters.get()
         SettingsViewModel(
             settingsRepository = get(),
             onThemeChanged = onThemeChanged,
             onLanguageChanged = onLanguageChanged,
+            onTabOrderChanged = onTabOrderChanged,
+            onInitialTabChanged = onInitialTabChanged,
         )
     }
     viewModel {

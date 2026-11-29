@@ -2,6 +2,7 @@ package com.ugurbuga.followtvmovie.feature.settings
 
 import androidx.lifecycle.ViewModel
 import com.ugurbuga.followtvmovie.core.designsystem.theme.ThemeMode
+import com.ugurbuga.followtvmovie.core.domain.settings.AppTabId
 import com.ugurbuga.followtvmovie.core.domain.settings.LanguageMode
 import com.ugurbuga.followtvmovie.core.domain.settings.SettingsRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -13,6 +14,8 @@ class SettingsViewModel(
     private val settingsRepository: SettingsRepository,
     private val onThemeChanged: (ThemeMode) -> Unit = {},
     private val onLanguageChanged: (LanguageMode) -> Unit = {},
+    private val onTabOrderChanged: (List<AppTabId>) -> Unit = {},
+    private val onInitialTabChanged: (AppTabId) -> Unit = {},
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(
@@ -23,6 +26,8 @@ class SettingsViewModel(
                 ThemeMode.SYSTEM
             },
             selectedLanguageMode = settingsRepository.getLanguageMode(),
+            tabOrder = settingsRepository.getTabOrder(),
+            initialTab = settingsRepository.getInitialTab(),
         )
     )
     val uiState: StateFlow<SettingsUiState> = _uiState.asStateFlow()
@@ -37,5 +42,17 @@ class SettingsViewModel(
         settingsRepository.setLanguageMode(mode)
         _uiState.update { it.copy(selectedLanguageMode = mode) }
         onLanguageChanged(mode)
+    }
+
+    fun setTabOrder(order: List<AppTabId>) {
+        settingsRepository.setTabOrder(order)
+        _uiState.update { it.copy(tabOrder = order) }
+        onTabOrderChanged(order)
+    }
+
+    fun setInitialTab(tab: AppTabId) {
+        settingsRepository.setInitialTab(tab)
+        _uiState.update { it.copy(initialTab = tab) }
+        onInitialTabChanged(tab)
     }
 }

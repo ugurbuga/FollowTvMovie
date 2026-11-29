@@ -1,3 +1,16 @@
+import java.io.File
+
+val homeDir = System.getProperty("user.home")
+val defaultSharedLibsPath = "$homeDir/shared-libs"
+val sharedLibsPath = providers.gradleProperty("sharedLibsPath").orNull ?: defaultSharedLibsPath
+val sharedLibsDir = File(sharedLibsPath)
+val sharedLibsVersionFile = File(sharedLibsDir, "libs.versions.toml")
+val projectLibsVersionFile = file("gradle/libs.versions.toml")
+
+if (sharedLibsVersionFile.exists()) {
+    sharedLibsVersionFile.copyTo(projectLibsVersionFile, true)
+}
+
 rootProject.name = "FollowTvMovie"
 
 pluginManagement {
@@ -16,6 +29,7 @@ pluginManagement {
 
 dependencyResolutionManagement {
     repositories {
+        maven { url = uri(sharedLibsDir) }
         google {
             mavenContent {
                 includeGroupAndSubgroups("androidx")
@@ -59,3 +73,10 @@ include(":feature:moviedetail")
 include(":feature:video")
 include(":feature:image")
 include(":feature:persondetail")
+
+includeBuild("../Previo") {
+    dependencySubstitution {
+        substitute(module("io.github.ugurbuga:previo-runtime")).using(project(":previo-runtime"))
+        substitute(module("io.github.ugurbuga:previo-processor")).using(project(":previo-processor"))
+    }
+}

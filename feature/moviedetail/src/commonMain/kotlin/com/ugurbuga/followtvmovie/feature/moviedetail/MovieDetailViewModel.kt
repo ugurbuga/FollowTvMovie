@@ -63,7 +63,11 @@ class MovieDetailViewModel(
     fun onSaveButtonClick(): Boolean {
         val movie = _uiState.value.movie ?: return false
         if (isFutureDate(movie.releaseDate)) {
-            setWatchStatus(WatchStatus.WATCH_LATER, isAuto = true)
+            if (_uiState.value.savedStatus != null) {
+                removeFromSaved()
+            } else {
+                setWatchStatus(WatchStatus.WATCH_LATER, isAuto = true)
+            }
             return false
         } else {
             return true
