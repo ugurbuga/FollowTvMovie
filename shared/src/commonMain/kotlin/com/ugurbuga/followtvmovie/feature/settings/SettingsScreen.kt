@@ -25,10 +25,14 @@ import androidx.compose.material.icons.filled.DragHandle
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Tv
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -55,6 +59,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ugurbuga.followtvmovie.core.designsystem.component.FollowTvBackButton
+import com.ugurbuga.followtvmovie.core.designsystem.component.noRippleClickable
 import com.ugurbuga.followtvmovie.core.designsystem.theme.AccentPink
 import com.ugurbuga.followtvmovie.core.designsystem.theme.FollowTvMovieTheme
 import com.ugurbuga.followtvmovie.core.designsystem.theme.ThemeMode
@@ -75,6 +80,8 @@ import followtvmovie.core.designsystem.generated.resources.language
 import followtvmovie.core.designsystem.generated.resources.light
 import followtvmovie.core.designsystem.generated.resources.movies
 import followtvmovie.core.designsystem.generated.resources.persons
+import followtvmovie.core.designsystem.generated.resources.reset_defaults
+import followtvmovie.core.designsystem.generated.resources.reset_defaults_desc
 import followtvmovie.core.designsystem.generated.resources.settings
 import followtvmovie.core.designsystem.generated.resources.soon
 import followtvmovie.core.designsystem.generated.resources.spanish
@@ -98,6 +105,7 @@ fun SettingsRoute(
         onSelectLanguageMode = viewModel::selectLanguageMode,
         onReorderTabs = viewModel::setTabOrder,
         onInitialTabSelect = viewModel::setInitialTab,
+        onResetDefaults = viewModel::resetToDefaults,
         onInspectoClick = Inspecto::launch,
         onPrevioClick = Previo::launch,
     )
@@ -111,6 +119,7 @@ fun SettingsScreen(
     onSelectLanguageMode: (LanguageMode) -> Unit,
     onReorderTabs: (List<AppTabId>) -> Unit = {},
     onInitialTabSelect: (AppTabId) -> Unit = {},
+    onResetDefaults: () -> Unit = {},
     onInspectoClick: () -> Unit = {},
     onPrevioClick: () -> Unit = {},
     modifier: Modifier = Modifier,
@@ -135,19 +144,33 @@ fun SettingsScreen(
                     .statusBarsPadding()
                     .padding(horizontal = 16.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                FollowTvBackButton(
-                    onClick = onBackClick,
-                    containerColor = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.1f),
-                    contentColor = MaterialTheme.colorScheme.onBackground,
-                )
-                Text(
-                    text = stringResource(Res.string.settings),
-                    color = MaterialTheme.colorScheme.primary,
-                    fontSize = 24.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(start = 16.dp),
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    FollowTvBackButton(
+                        onClick = onBackClick,
+                        containerColor = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.1f),
+                        contentColor = MaterialTheme.colorScheme.onBackground,
+                    )
+                    Text(
+                        text = stringResource(Res.string.settings),
+                        color = MaterialTheme.colorScheme.primary,
+                        fontSize = 24.sp,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(start = 16.dp),
+                    )
+                }
+
+                IconButton(
+                    onClick = onResetDefaults,
+                    modifier = Modifier.size(40.dp),
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Refresh,
+                        contentDescription = stringResource(Res.string.reset_defaults),
+                        tint = MaterialTheme.colorScheme.onBackground,
+                    )
+                }
             }
 
             Spacer(Modifier.height(8.dp))
@@ -192,7 +215,7 @@ fun SettingsScreen(
 
             Spacer(Modifier.height(16.dp))
 
-            // Language Setting Section
+            // Language Setting Section (without System option)
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -212,11 +235,6 @@ fun SettingsScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    SettingFilterChip(
-                        label = "🌐 " + stringResource(Res.string.system),
-                        selected = state.selectedLanguageMode == LanguageMode.SYSTEM,
-                        onClick = { onSelectLanguageMode(LanguageMode.SYSTEM) },
-                    )
                     SettingFilterChip(
                         label = "🇬🇧 " + stringResource(Res.string.english),
                         selected = state.selectedLanguageMode == LanguageMode.ENGLISH,
@@ -290,6 +308,52 @@ fun SettingsScreen(
                     onReorderTabs = onReorderTabs,
                     onInitialTabSelect = onInitialTabSelect,
                 )
+            }
+
+            Spacer(Modifier.height(16.dp))
+
+            // Reset Defaults Card Section
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(MaterialTheme.colorScheme.surface)
+                    .padding(16.dp),
+            ) {
+                Text(
+                    text = stringResource(Res.string.reset_defaults),
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = stringResource(Res.string.reset_defaults_desc),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 13.sp,
+                )
+                Spacer(Modifier.height(12.dp))
+                Button(
+                    onClick = onResetDefaults,
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = AccentPink,
+                        contentColor = MaterialTheme.colorScheme.onPrimary,
+                    ),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Refresh,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Spacer(Modifier.size(8.dp))
+                    Text(
+                        text = stringResource(Res.string.reset_defaults),
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
             }
 
             // Developer Tools (Inspecto & Previo) Section
@@ -586,6 +650,7 @@ fun SettingsScreenLightPreview() {
             onSelectLanguageMode = {},
             onReorderTabs = {},
             onInitialTabSelect = {},
+            onResetDefaults = {},
             onInspectoClick = {},
             onPrevioClick = {},
         )
@@ -606,6 +671,7 @@ fun SettingsScreenDarkPreview() {
             onSelectLanguageMode = {},
             onReorderTabs = {},
             onInitialTabSelect = {},
+            onResetDefaults = {},
             onInspectoClick = {},
             onPrevioClick = {},
         )

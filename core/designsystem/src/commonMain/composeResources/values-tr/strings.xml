@@ -49,6 +49,8 @@
     <string name="no_titles_available">İçerik bulunamadı</string>
 
     <!-- Movie / TV Detail -->
+    <string name="original_title_prefix">Orijinal Adı: </string>
+    <string name="original_name_prefix">Orijinal Adı: </string>
     <string name="release_date_prefix">Çıkış Tarihi: </string>
     <string name="first_air_date_prefix">İlk Yayın Tarihi: </string>
     <string name="runtime_prefix">Süre: </string>
@@ -64,6 +66,9 @@
     <string name="read_more">Devamını Oku</string>
     <string name="read_less">Daha Az Göster</string>
     <string name="biography">Biyografi</string>
+    <string name="known_for_department_prefix">Meslek: </string>
+    <string name="birthday_prefix">Doğum Tarihi: </string>
+    <string name="place_of_birth_prefix">Doğum Yeri: </string>
     <string name="known_movies">Rol Aldığı Filmler</string>
     <string name="known_tv_shows">Rol Aldığı Diziler</string>
 
@@ -92,6 +97,8 @@
     <string name="dark">Koyu</string>
     <string name="tab_order_selection">Sekme Sıralaması</string>
     <string name="initial_tab_selection">Açılış Sekmesi</string>
+    <string name="reset_defaults">Varsayılanlara Sıfırla</string>
+    <string name="reset_defaults_desc">Tema, dil ve sekme sıralamasını varsayılan değerlere sıfırla</string>
 
     <!-- Search -->
     <string name="search_placeholder">Film, dizi, oyuncu ara...</string>

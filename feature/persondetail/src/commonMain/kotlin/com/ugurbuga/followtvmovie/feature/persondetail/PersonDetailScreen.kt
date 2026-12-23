@@ -1,26 +1,25 @@
 package com.ugurbuga.followtvmovie.feature.persondetail
 
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import com.ugurbuga.followtvmovie.core.designsystem.component.noRippleClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.outlined.BookmarkBorder
@@ -30,7 +29,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -38,17 +36,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -58,6 +53,7 @@ import com.ugurbuga.followtvmovie.core.designsystem.component.ExpandableOverview
 import com.ugurbuga.followtvmovie.core.designsystem.component.FollowTvBackButton
 import com.ugurbuga.followtvmovie.core.designsystem.component.PosterCard
 import com.ugurbuga.followtvmovie.core.designsystem.component.TvLoadingIndicator
+import com.ugurbuga.followtvmovie.core.designsystem.component.noRippleClickable
 import com.ugurbuga.followtvmovie.core.designsystem.theme.AccentPink
 import com.ugurbuga.followtvmovie.core.designsystem.theme.FollowTvMovieTheme
 import com.ugurbuga.followtvmovie.core.designsystem.theme.ThemeMode
@@ -67,8 +63,11 @@ import com.ugurbuga.followtvmovie.core.domain.person.PersonDetail
 import com.ugurbuga.followtvmovie.core.domain.tv.TvShow
 import followtvmovie.core.designsystem.generated.resources.Res
 import followtvmovie.core.designsystem.generated.resources.biography
+import followtvmovie.core.designsystem.generated.resources.birthday_prefix
+import followtvmovie.core.designsystem.generated.resources.known_for_department_prefix
 import followtvmovie.core.designsystem.generated.resources.known_movies
 import followtvmovie.core.designsystem.generated.resources.known_tv_shows
+import followtvmovie.core.designsystem.generated.resources.place_of_birth_prefix
 import followtvmovie.core.designsystem.generated.resources.try_again
 import org.jetbrains.compose.resources.stringResource
 
@@ -126,157 +125,168 @@ fun PersonDetailScreen(
                 val person = state.person
                 val listState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
 
-                var toolbarHeightPx by remember { mutableStateOf(0f) }
-                val density = LocalDensity.current
-                val defaultToolbarHeightPx = with(density) { 96.dp.toPx() }
-
-                val toolbarAlphaProgress by remember {
-                    derivedStateOf {
-                        val actualToolbarHeight = if (toolbarHeightPx > 0f) toolbarHeightPx else defaultToolbarHeightPx
-                        if (listState.firstVisibleItemIndex > 1) {
-                            1f
-                        } else {
-                            val titleItem = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == 1 }
-                            if (titleItem != null && actualToolbarHeight > 0f) {
-                                val titleTop = titleItem.offset.toFloat()
-                                if (titleTop >= actualToolbarHeight) {
-                                    0f
-                                } else {
-                                    ((actualToolbarHeight - titleTop) / titleItem.size.toFloat().coerceAtLeast(1f)).coerceIn(0f, 1f)
-                                }
-                            } else if (listState.firstVisibleItemIndex == 1) {
-                                1f
-                            } else {
-                                0f
-                            }
-                        }
-                    }
-                }
-
-                val toolbarAlpha by animateFloatAsState(
-                    targetValue = toolbarAlphaProgress,
-                    animationSpec = tween(durationMillis = 150),
-                )
-
-                Box(modifier = Modifier.fillMaxSize()) {
-                    LazyColumn(
-                        state = listState,
-                        modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(bottom = 32.dp),
-                        verticalArrangement = Arrangement.spacedBy(20.dp),
+                Column(modifier = Modifier.fillMaxSize()) {
+                    // Fixed Top Toolbar with Screen Background Color
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        color = MaterialTheme.colorScheme.background,
                     ) {
-                        // Cinematic Cover Backdrop
-                        item {
-                            Box(
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .statusBarsPadding()
+                                .padding(horizontal = 16.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            FollowTvBackButton(
+                                onClick = onBackClick,
+                                containerColor = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.1f),
+                                contentColor = MaterialTheme.colorScheme.onBackground,
+                            )
+
+                            Text(
+                                text = person.name,
+                                color = MaterialTheme.colorScheme.primary,
+                                fontSize = 20.sp,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                textAlign = TextAlign.Center,
                                 modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(320.dp),
+                                    .weight(1f)
+                                    .padding(horizontal = 12.dp),
+                            )
+
+                            IconButton(
+                                onClick = onSaveClick,
+                                modifier = Modifier
+                                    .size(40.dp)
+                                    .clip(CircleShape)
+                                    .background(MaterialTheme.colorScheme.onBackground.copy(alpha = 0.1f)),
                             ) {
-                                if (person.profilePath != null) {
-                                    var isProfileLoading by remember(person.profilePath) { mutableStateOf(true) }
-
-                                    AsyncImage(
-                                        model = "$IMAGE_BASE_URL${person.profilePath}",
-                                        contentDescription = person.name,
-                                        modifier = Modifier.fillMaxSize(),
-                                        contentScale = ContentScale.Crop,
-                                        onLoading = { isProfileLoading = true },
-                                        onSuccess = { isProfileLoading = false },
-                                        onError = { isProfileLoading = false },
-                                    )
-
-                                    if (isProfileLoading) {
-                                        Box(
-                                            modifier = Modifier.fillMaxSize(),
-                                            contentAlignment = Alignment.Center,
-                                        ) {
-                                            TvLoadingIndicator(size = 56.dp, iconSize = 28.dp)
-                                        }
-                                    }
-                                } else {
-                                    Box(
-                                        modifier = Modifier
-                                            .fillMaxSize()
-                                            .background(MaterialTheme.colorScheme.surface),
-                                        contentAlignment = Alignment.Center,
-                                    ) {
-                                        Text(
-                                            text = person.name.take(1),
-                                            color = AccentPink,
-                                            fontWeight = FontWeight.Bold,
-                                            fontSize = 64.sp,
-                                        )
-                                    }
-                                }
-
-                                // Bottom 25% gradient fade to background
-                                Box(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .fillMaxHeight(0.25f)
-                                        .align(Alignment.BottomCenter)
-                                        .background(
-                                            Brush.verticalGradient(
-                                                colors = listOf(
-                                                    Color.Transparent,
-                                                    MaterialTheme.colorScheme.background,
-                                                ),
-                                            ),
-                                        ),
+                                Icon(
+                                    imageVector = if (state.savedStatus != null) Icons.Default.Bookmark else Icons.Outlined.BookmarkBorder,
+                                    contentDescription = "Save",
+                                    tint = if (state.savedStatus != null) AccentPink else MaterialTheme.colorScheme.onBackground,
                                 )
                             }
                         }
+                    }
 
-                        // Person Name
+                    LazyColumn(
+                        state = listState,
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(vertical = 16.dp),
+                        verticalArrangement = Arrangement.spacedBy(20.dp),
+                    ) {
+                        // Header Row: 130.dp width Profile Image on LEFT + Key-Value Details on RIGHT
                         item {
-                            Text(
-                                text = person.name,
-                                color = MaterialTheme.colorScheme.onBackground,
-                                fontSize = 20.sp,
-                                fontWeight = FontWeight.Bold,
-                                textAlign = TextAlign.Center,
+                            Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .padding(horizontal = 20.dp),
-                            )
-                        }
-
-                        // Department & Birth Info
-                        item {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 20.dp),
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.spacedBy(6.dp),
+                                verticalAlignment = Alignment.Top,
                             ) {
-                                val department = person.knownForDepartment
-                                if (!department.isNullOrBlank()) {
-                                    Text(
-                                        text = department,
-                                        color = AccentPink,
-                                        fontSize = 14.sp,
-                                        fontWeight = FontWeight.SemiBold,
-                                    )
+                                // Profile Image (130.dp width, dynamic height by image aspect ratio)
+                                Box(
+                                    modifier = Modifier
+                                        .width(130.dp)
+                                        .clip(RoundedCornerShape(12.dp))
+                                        .background(MaterialTheme.colorScheme.surfaceVariant),
+                                ) {
+                                    if (person.profilePath != null) {
+                                        var isProfileLoading by remember(person.profilePath) { mutableStateOf(true) }
+
+                                        AsyncImage(
+                                            model = "$IMAGE_BASE_URL${person.profilePath}",
+                                            contentDescription = person.name,
+                                            modifier = Modifier.width(130.dp),
+                                            contentScale = ContentScale.FillWidth,
+                                            onLoading = { isProfileLoading = true },
+                                            onSuccess = { isProfileLoading = false },
+                                            onError = { isProfileLoading = false },
+                                        )
+
+                                        if (isProfileLoading) {
+                                            Box(
+                                                modifier = Modifier.width(130.dp).height(180.dp),
+                                                contentAlignment = Alignment.Center,
+                                            ) {
+                                                TvLoadingIndicator(size = 40.dp, iconSize = 20.dp)
+                                            }
+                                        }
+                                    } else {
+                                        Box(
+                                            modifier = Modifier.width(130.dp).height(180.dp),
+                                            contentAlignment = Alignment.Center,
+                                        ) {
+                                            Text(
+                                                text = person.name.take(1),
+                                                color = AccentPink,
+                                                fontWeight = FontWeight.Bold,
+                                                fontSize = 36.sp,
+                                            )
+                                        }
+                                    }
                                 }
-                                val placeOfBirth = person.placeOfBirth
-                                if (!placeOfBirth.isNullOrBlank()) {
-                                    Text(
-                                        text = placeOfBirth,
-                                        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f),
-                                        fontSize = 13.sp,
-                                        textAlign = TextAlign.Center,
-                                    )
-                                }
-                                val birthday = person.birthday
-                                if (!birthday.isNullOrBlank()) {
-                                    val deathday = person.deathday
-                                    Text(
-                                        text = birthday + (if (!deathday.isNullOrBlank()) " - $deathday" else ""),
-                                        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f),
-                                        fontSize = 13.sp,
-                                        textAlign = TextAlign.Center,
-                                    )
+
+                                // Person Details Column beside the image (Name omitted, with keys)
+                                Column(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .padding(start = 16.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                                ) {
+                                    val department = person.knownForDepartment
+                                    if (!department.isNullOrBlank()) {
+                                        val deptLabel = stringResource(Res.string.known_for_department_prefix)
+                                        Text(
+                                            text = buildAnnotatedString {
+                                                withStyle(SpanStyle(fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f))) {
+                                                    append(deptLabel)
+                                                }
+                                                withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = AccentPink)) {
+                                                    append(department)
+                                                }
+                                            },
+                                            fontSize = 13.sp,
+                                        )
+                                    }
+
+                                    val birthday = person.birthday
+                                    if (!birthday.isNullOrBlank()) {
+                                        val deathday = person.deathday
+                                        val dateText = birthday + (if (!deathday.isNullOrBlank()) " - $deathday" else "")
+                                        val bdayLabel = stringResource(Res.string.birthday_prefix)
+                                        Text(
+                                            text = buildAnnotatedString {
+                                                withStyle(SpanStyle(fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f))) {
+                                                    append(bdayLabel)
+                                                }
+                                                withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)) {
+                                                    append(dateText)
+                                                }
+                                            },
+                                            fontSize = 13.sp,
+                                        )
+                                    }
+
+                                    val placeOfBirth = person.placeOfBirth
+                                    if (!placeOfBirth.isNullOrBlank()) {
+                                        val pobLabel = stringResource(Res.string.place_of_birth_prefix)
+                                        Text(
+                                            text = buildAnnotatedString {
+                                                withStyle(SpanStyle(fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f))) {
+                                                    append(pobLabel)
+                                                }
+                                                withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)) {
+                                                    append(placeOfBirth)
+                                                }
+                                            },
+                                            fontSize = 13.sp,
+                                        )
+                                    }
                                 }
                             }
                         }
@@ -315,62 +325,6 @@ fun PersonDetailScreen(
                                     title = stringResource(Res.string.known_tv_shows),
                                     tvShows = person.tvShows,
                                     onTvShowClick = onTvShowClick,
-                                )
-                            }
-                        }
-                    }
-
-                    // Collapsing Toolbar Overlay
-                    Surface(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .align(Alignment.TopCenter)
-                            .onGloballyPositioned { coordinates ->
-                                toolbarHeightPx = coordinates.size.height.toFloat()
-                            },
-                        color = MaterialTheme.colorScheme.background.copy(alpha = toolbarAlpha),
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .statusBarsPadding()
-                                .padding(horizontal = 16.dp, vertical = 10.dp),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            FollowTvBackButton(
-                                onClick = onBackClick,
-                                modifier = Modifier.align(Alignment.CenterStart),
-                                containerColor = Color.Black.copy(alpha = 0.5f * (1f - toolbarAlpha)),
-                                contentColor = lerp(Color.White, MaterialTheme.colorScheme.onBackground, toolbarAlpha),
-                            )
-
-                            Text(
-                                text = person.name,
-                                color = MaterialTheme.colorScheme.onBackground,
-                                fontSize = 20.sp,
-                                fontWeight = FontWeight.Bold,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                textAlign = TextAlign.Center,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 48.dp)
-                                    .align(Alignment.Center)
-                                    .alpha(toolbarAlpha),
-                            )
-
-                            IconButton(
-                                onClick = onSaveClick,
-                                modifier = Modifier
-                                    .align(Alignment.CenterEnd)
-                                    .size(40.dp)
-                                    .clip(CircleShape)
-                                    .background(Color.Black.copy(alpha = 0.5f * (1f - toolbarAlpha))),
-                            ) {
-                                Icon(
-                                    imageVector = if (state.savedStatus != null) Icons.Default.Bookmark else Icons.Outlined.BookmarkBorder,
-                                    contentDescription = "Save",
-                                    tint = if (state.savedStatus != null) AccentPink else lerp(Color.White, MaterialTheme.colorScheme.onBackground, toolbarAlpha),
                                 )
                             }
                         }

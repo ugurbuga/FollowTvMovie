@@ -63,14 +63,6 @@ val appModule = module {
                     LanguageMode.GERMAN -> "de-DE"
                     LanguageMode.FRENCH -> "fr-FR"
                     LanguageMode.JAPANESE -> "ja-JP"
-                    LanguageMode.SYSTEM -> when (getDeviceLanguage().take(2).lowercase()) {
-                        "tr" -> "tr-TR"
-                        "es" -> "es-ES"
-                        "de" -> "de-DE"
-                        "fr" -> "fr-FR"
-                        "ja" -> "ja-JP"
-                        else -> "en-US"
-                    }
                 }
             },
         )

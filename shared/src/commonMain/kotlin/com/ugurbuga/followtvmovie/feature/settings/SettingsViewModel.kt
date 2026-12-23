@@ -55,4 +55,25 @@ class SettingsViewModel(
         _uiState.update { it.copy(initialTab = tab) }
         onInitialTabChanged(tab)
     }
+
+    fun resetToDefaults() {
+        settingsRepository.resetToDefaults()
+        val defaultState = SettingsUiState(
+            selectedThemeMode = ThemeMode.SYSTEM,
+            selectedLanguageMode = LanguageMode.ENGLISH,
+            tabOrder = listOf(
+                AppTabId.DISCOVER,
+                AppTabId.TV_SHOWS,
+                AppTabId.MOVIES,
+                AppTabId.PERSONS,
+                AppTabId.SOON,
+            ),
+            initialTab = AppTabId.DISCOVER,
+        )
+        _uiState.value = defaultState
+        onThemeChanged(ThemeMode.SYSTEM)
+        onLanguageChanged(LanguageMode.ENGLISH)
+        onTabOrderChanged(defaultState.tabOrder)
+        onInitialTabChanged(AppTabId.DISCOVER)
+    }
 }

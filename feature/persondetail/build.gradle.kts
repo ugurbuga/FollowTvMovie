@@ -39,7 +39,7 @@ kotlin {
             implementation(libs.coil.network.ktor3)
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
-            implementation(libs.coroutines.core)
+            implementation(libs.kotlinx.coroutines.core)
         }
     }
 }

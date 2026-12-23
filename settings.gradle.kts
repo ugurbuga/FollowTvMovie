@@ -73,10 +73,3 @@ include(":feature:moviedetail")
 include(":feature:video")
 include(":feature:image")
 include(":feature:persondetail")
-
-includeBuild("../Previo") {
-    dependencySubstitution {
-        substitute(module("io.github.ugurbuga:previo-runtime")).using(project(":previo-runtime"))
-        substitute(module("io.github.ugurbuga:previo-processor")).using(project(":previo-processor"))
-    }
-}

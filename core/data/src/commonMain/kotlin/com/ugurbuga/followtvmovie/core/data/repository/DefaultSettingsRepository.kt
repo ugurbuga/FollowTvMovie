@@ -1,6 +1,7 @@
 package com.ugurbuga.followtvmovie.core.data.repository
 
 import com.ugurbuga.followtvmovie.core.data.local.LocalStorage
+import com.ugurbuga.followtvmovie.core.data.local.getDeviceLanguage
 import com.ugurbuga.followtvmovie.core.domain.settings.AppTabId
 import com.ugurbuga.followtvmovie.core.domain.settings.LanguageMode
 import com.ugurbuga.followtvmovie.core.domain.settings.SettingsRepository
@@ -32,6 +33,10 @@ class DefaultSettingsRepository(
 
     override fun getLanguageMode(): LanguageMode {
         val code = localStorage.getString(keyLanguage)
+        if (code == null) {
+            val deviceLang = getDeviceLanguage()
+            return LanguageMode.fromCode(deviceLang)
+        }
         return LanguageMode.fromCode(code)
     }
 
@@ -60,5 +65,13 @@ class DefaultSettingsRepository(
 
     override fun setInitialTab(tab: AppTabId) {
         localStorage.putString(keyInitialTab, tab.name)
+    }
+
+    override fun resetToDefaults() {
+        setThemeMode("SYSTEM")
+        val defaultLang = LanguageMode.fromCode(getDeviceLanguage())
+        setLanguageMode(defaultLang)
+        setTabOrder(defaultOrder)
+        setInitialTab(AppTabId.DISCOVER)
     }
 }

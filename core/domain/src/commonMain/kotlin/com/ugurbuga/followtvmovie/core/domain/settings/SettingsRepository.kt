@@ -9,4 +9,5 @@ interface SettingsRepository {
     fun setTabOrder(order: List<AppTabId>)
     fun getInitialTab(): AppTabId
     fun setInitialTab(tab: AppTabId)
+    fun resetToDefaults()
 }

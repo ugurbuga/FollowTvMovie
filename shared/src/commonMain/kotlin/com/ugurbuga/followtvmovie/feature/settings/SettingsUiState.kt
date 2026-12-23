@@ -6,7 +6,7 @@ import com.ugurbuga.followtvmovie.core.domain.settings.LanguageMode
 
 data class SettingsUiState(
     val selectedThemeMode: ThemeMode = ThemeMode.SYSTEM,
-    val selectedLanguageMode: LanguageMode = LanguageMode.SYSTEM,
+    val selectedLanguageMode: LanguageMode = LanguageMode.ENGLISH,
     val tabOrder: List<AppTabId> = listOf(
         AppTabId.DISCOVER,
         AppTabId.TV_SHOWS,

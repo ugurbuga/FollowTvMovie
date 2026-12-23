@@ -25,7 +25,7 @@ fun AppTabId.toAppScreen(): AppScreen {
 data class AppUiState(
     val backStack: List<AppScreen> = listOf(AppScreen.Discover),
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
-    val languageMode: LanguageMode = LanguageMode.SYSTEM,
+    val languageMode: LanguageMode = LanguageMode.ENGLISH,
     val tabOrder: List<AppTabId> = listOf(AppTabId.DISCOVER, AppTabId.TV_SHOWS, AppTabId.MOVIES, AppTabId.PERSONS, AppTabId.SOON),
     val initialTab: AppTabId = AppTabId.DISCOVER,
     val discoverRefreshTrigger: Long = 0L,
@@ -69,7 +69,7 @@ class AppViewModel(
         val tabOrder = settingsRepository.getTabOrder()
         val initialTab = settingsRepository.getInitialTab()
 
-        applyPlatformLanguage(if (initialLanguage == LanguageMode.SYSTEM) null else initialLanguage.code)
+        applyPlatformLanguage(initialLanguage.code)
 
         _uiState = MutableStateFlow(
             AppUiState(
@@ -166,7 +166,7 @@ class AppViewModel(
 
     fun updateLanguageMode(mode: LanguageMode) {
         settingsRepository.setLanguageMode(mode)
-        applyPlatformLanguage(if (mode == LanguageMode.SYSTEM) null else mode.code)
+        applyPlatformLanguage(mode.code)
         _uiState.update { it.copy(languageMode = mode) }
     }
 

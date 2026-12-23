@@ -54,6 +54,9 @@ output.json
 dist/
 out/
 
+# AI Agent Instructions
+AGENTS.md
+
 # Shared libraries symlink
 shared-libs
 

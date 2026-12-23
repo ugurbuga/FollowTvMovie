@@ -57,7 +57,10 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -83,6 +86,7 @@ import followtvmovie.core.designsystem.generated.resources.cast
 import followtvmovie.core.designsystem.generated.resources.episodes_prefix
 import followtvmovie.core.designsystem.generated.resources.first_air_date_prefix
 import followtvmovie.core.designsystem.generated.resources.images
+import followtvmovie.core.designsystem.generated.resources.original_name_prefix
 import followtvmovie.core.designsystem.generated.resources.recommendations
 import followtvmovie.core.designsystem.generated.resources.seasons_prefix
 import followtvmovie.core.designsystem.generated.resources.similar_tv_shows
@@ -208,9 +212,7 @@ fun TvDetailScreen(
                     ) {
                         item {
                             Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(320.dp),
+                                modifier = Modifier.fillMaxWidth(),
                             ) {
                                 val imagePath = tv.backdropPath ?: tv.posterPath
                                 if (imagePath != null) {
@@ -256,30 +258,16 @@ fun TvDetailScreen(
                         }
 
                         item {
-                            Column(
-                                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.spacedBy(4.dp),
-                            ) {
-                                Text(
-                                    text = tv.name,
-                                    color = MaterialTheme.colorScheme.onBackground,
-                                    fontSize = 20.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    textAlign = TextAlign.Center,
-                                    modifier = Modifier.fillMaxWidth(),
-                                )
-                                if (!tv.originalName.isNullOrBlank() && tv.originalName != tv.name) {
-                                    Text(
-                                        text = "(${tv.originalName})",
-                                        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
-                                        fontSize = 14.sp,
-                                        fontWeight = FontWeight.Medium,
-                                        textAlign = TextAlign.Center,
-                                        modifier = Modifier.fillMaxWidth(),
-                                    )
-                                }
-                            }
+                            Text(
+                                text = tv.name,
+                                color = MaterialTheme.colorScheme.onBackground,
+                                fontSize = 20.sp,
+                                fontWeight = FontWeight.Bold,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 20.dp),
+                            )
                         }
 
                         item {
@@ -296,6 +284,22 @@ fun TvDetailScreen(
                                         modifier = Modifier.weight(1f, fill = false).padding(end = 12.dp),
                                         verticalArrangement = Arrangement.spacedBy(4.dp),
                                     ) {
+                                        val originalName = tv.originalName
+                                        if (!originalName.isNullOrBlank() && originalName != tv.name) {
+                                            val prefix = stringResource(Res.string.original_name_prefix)
+                                            Text(
+                                                text = buildAnnotatedString {
+                                                    withStyle(SpanStyle(fontWeight = FontWeight.Normal)) {
+                                                        append(prefix)
+                                                    }
+                                                    withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
+                                                        append(originalName)
+                                                    }
+                                                },
+                                                color = MaterialTheme.colorScheme.onBackground,
+                                                fontSize = 14.sp,
+                                            )
+                                        }
                                         if (!tv.firstAirDate.isNullOrBlank()) {
                                             Text(
                                                 text = stringResource(Res.string.first_air_date_prefix) + tv.firstAirDate,

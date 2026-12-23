@@ -1,7 +1,6 @@
 package com.ugurbuga.followtvmovie.core.domain.settings
 
 enum class LanguageMode(val code: String) {
-    SYSTEM("system"),
     ENGLISH("en"),
     TURKISH("tr"),
     SPANISH("es"),
@@ -11,7 +10,7 @@ enum class LanguageMode(val code: String) {
 
     companion object {
         fun fromCode(code: String?): LanguageMode {
-            return entries.firstOrNull { it.code.equals(code, ignoreCase = true) } ?: SYSTEM
+            return entries.firstOrNull { it.code.equals(code, ignoreCase = true) } ?: ENGLISH
         }
     }
 }

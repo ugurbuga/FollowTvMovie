@@ -49,6 +49,8 @@
     <string name="no_titles_available">No titles available</string>
 
     <!-- Movie / TV Detail -->
+    <string name="original_title_prefix">Original Title: </string>
+    <string name="original_name_prefix">Original Name: </string>
     <string name="release_date_prefix">Release Date: </string>
     <string name="first_air_date_prefix">First Air Date: </string>
     <string name="runtime_prefix">Runtime: </string>
@@ -64,6 +66,9 @@
     <string name="read_more">Read More</string>
     <string name="read_less">Read Less</string>
     <string name="biography">Biography</string>
+    <string name="known_for_department_prefix">Known For: </string>
+    <string name="birthday_prefix">Birthday: </string>
+    <string name="place_of_birth_prefix">Place of Birth: </string>
     <string name="known_movies">Known Movies</string>
     <string name="known_tv_shows">Known TV Shows</string>
 
@@ -92,6 +97,8 @@
     <string name="dark">Dark</string>
     <string name="tab_order_selection">Tab Order</string>
     <string name="initial_tab_selection">Opening Tab</string>
+    <string name="reset_defaults">Reset to Defaults</string>
+    <string name="reset_defaults_desc">Reset theme, language, and tab order to default values</string>
 
     <!-- Search -->
     <string name="search_placeholder">Search movies, TV shows, persons...</string>
