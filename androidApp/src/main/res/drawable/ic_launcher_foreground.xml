@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- TV Antennae in White (#FFFFFF) -->
+    <path
+        android:pathData="M54,39 L44,29 M54,39 L64,29"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+
+    <!-- TV Screen Body Outline in White (#FFFFFF) - Empty Transparent Inside -->
+    <path
+        android:pathData="M37,39 H71 C73.5,39 75.5,41 75.5,43.5 V63.5 C75.5,66 73.5,68 71,68 H37 C34.5,68 32.5,66 32.5,63.5 V43.5 C32.5,41 34.5,39 37,39 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.2"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000" />
+
+    <!-- TV Screen Inner Play Triangle in White (#FFFFFF) -->
+    <path
+        android:pathData="M50,48 L62,53.5 L50,59 Z"
+        android:fillColor="#FFFFFF" />
+
+    <!-- TV Stand Feet in White (#FFFFFF) -->
+    <path
+        android:pathData="M43,68 L38,75 M65,68 L70,75"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+</vector>
