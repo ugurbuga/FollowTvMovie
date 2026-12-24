@@ -22,11 +22,11 @@ class DefaultTvShowRepository(private val api: TmdbApi) : TvShowRepository {
 
     override suspend fun getTvShowDetail(tvId: Int): TvShowDetail {
         val dto = api.getTvShowDetail(tvId)
-        val credits = try { api.getCredits("tv", tvId) } catch (e: Exception) { null }
-        val videos = try { api.getVideos("tv", tvId) } catch (e: Exception) { null }
-        val images = try { api.getImages("tv", tvId) } catch (e: Exception) { null }
-        val similar = try { api.getSimilarTvShows(tvId) } catch (e: Exception) { null }
-        val recommendations = try { api.getRecommendedTvShows(tvId) } catch (e: Exception) { null }
+        val credits = try { api.getCredits("tv", tvId) } catch (e: Throwable) { null }
+        val videos = try { api.getVideos("tv", tvId) } catch (e: Throwable) { null }
+        val images = try { api.getImages("tv", tvId) } catch (e: Throwable) { null }
+        val similar = try { api.getSimilarTvShows(tvId) } catch (e: Throwable) { null }
+        val recommendations = try { api.getRecommendedTvShows(tvId) } catch (e: Throwable) { null }
 
         return TvShowDetail(
             id = dto.id,

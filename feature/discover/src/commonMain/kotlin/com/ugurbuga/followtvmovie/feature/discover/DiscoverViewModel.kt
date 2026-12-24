@@ -45,7 +45,7 @@ class DiscoverViewModel(
                 )
             } catch (cancellation: CancellationException) {
                 throw cancellation
-            } catch (error: Exception) {
+            } catch (error: Throwable) {
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
                     errorMessage = error.message ?: "İçerikler yüklenemedi.",
@@ -67,7 +67,7 @@ class DiscoverViewModel(
                     moviesPage = nextPage,
                     isLoadingMoreMovies = false,
                 )
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
                 _uiState.value = _uiState.value.copy(isLoadingMoreMovies = false)
             }
         }
@@ -86,7 +86,7 @@ class DiscoverViewModel(
                     upcomingPage = nextPage,
                     isLoadingMoreUpcoming = false,
                 )
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
                 _uiState.value = _uiState.value.copy(isLoadingMoreUpcoming = false)
             }
         }
@@ -105,7 +105,7 @@ class DiscoverViewModel(
                     tvPage = nextPage,
                     isLoadingMoreTv = false,
                 )
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
                 _uiState.value = _uiState.value.copy(isLoadingMoreTv = false)
             }
         }

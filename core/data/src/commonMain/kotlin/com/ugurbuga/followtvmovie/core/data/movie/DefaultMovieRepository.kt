@@ -50,11 +50,11 @@ class DefaultMovieRepository(
 
     override suspend fun getMovieDetail(movieId: Int): MovieDetail {
         val dto = tmdbApi.getMovieDetail(movieId)
-        val credits = try { tmdbApi.getCredits("movie", movieId) } catch (e: Exception) { null }
-        val videos = try { tmdbApi.getVideos("movie", movieId) } catch (e: Exception) { null }
-        val images = try { tmdbApi.getImages("movie", movieId) } catch (e: Exception) { null }
-        val similar = try { tmdbApi.getSimilarMovies(movieId) } catch (e: Exception) { null }
-        val recommendations = try { tmdbApi.getRecommendedMovies(movieId) } catch (e: Exception) { null }
+        val credits = try { tmdbApi.getCredits("movie", movieId) } catch (e: Throwable) { null }
+        val videos = try { tmdbApi.getVideos("movie", movieId) } catch (e: Throwable) { null }
+        val images = try { tmdbApi.getImages("movie", movieId) } catch (e: Throwable) { null }
+        val similar = try { tmdbApi.getSimilarMovies(movieId) } catch (e: Throwable) { null }
+        val recommendations = try { tmdbApi.getRecommendedMovies(movieId) } catch (e: Throwable) { null }
 
         return MovieDetail(
             id = dto.id,
