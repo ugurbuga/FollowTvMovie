@@ -45,8 +45,10 @@ jobs:
           chmod +x gradlew
           ./gradlew kotlinWasmUpgradeYarnLock --no-daemon
           ./gradlew :webApp:wasmJsBrowserDistribution --no-daemon
+          mkdir -p webApp/build/dist/wasmJs/productionExecutable
           touch webApp/build/dist/wasmJs/productionExecutable/.nojekyll
           cp webApp/build/dist/wasmJs/productionExecutable/index.html webApp/build/dist/wasmJs/productionExecutable/404.html
+          ls -la webApp/build/dist/wasmJs/productionExecutable
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
@@ -54,7 +56,7 @@ jobs:
       - name: Upload Artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: 'webApp/build/dist/wasmJs/productionExecutable'
+          path: './webApp/build/dist/wasmJs/productionExecutable'
 
       - name: Deploy to GitHub Pages
         id: deployment
