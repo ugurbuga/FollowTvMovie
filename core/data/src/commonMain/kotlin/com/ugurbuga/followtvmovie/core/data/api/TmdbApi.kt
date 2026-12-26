@@ -24,22 +24,20 @@ class TmdbApi(
         .removeSurrounding("'"),
     private val languageProvider: () -> String = { DEFAULT_LANGUAGE },
 ) {
-    init {
-        require(apiKey.isNotBlank()) { "TMDB API key must be provided by the app configuration." }
-    }
-
     private val activeLanguage: String
         get() = languageProvider()
 
     suspend fun getPopularMovies(page: Int = 1): MoviePageDto =
-        client.get("$BASE_URL/movie/popular") {
+        if (apiKey.isBlank()) MoviePageDto()
+        else client.get("$BASE_URL/movie/popular") {
             parameter("api_key", apiKey)
             parameter("language", activeLanguage)
             parameter("page", page)
         }.body()
 
     suspend fun getUpcomingMovies(page: Int = 1): MoviePageDto =
-        client.get("$BASE_URL/movie/upcoming") {
+        if (apiKey.isBlank()) MoviePageDto()
+        else client.get("$BASE_URL/movie/upcoming") {
             parameter("api_key", apiKey)
             parameter("language", activeLanguage)
             parameter("page", page)
@@ -52,7 +50,8 @@ class TmdbApi(
         }.body()
 
     suspend fun getPopularTvShows(page: Int = 1): TvShowPageDto =
-        client.get("$BASE_URL/tv/popular") {
+        if (apiKey.isBlank()) TvShowPageDto()
+        else client.get("$BASE_URL/tv/popular") {
             parameter("api_key", apiKey)
             parameter("language", activeLanguage)
             parameter("page", page)
